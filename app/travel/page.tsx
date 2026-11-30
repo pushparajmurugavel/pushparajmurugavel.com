@@ -24,9 +24,9 @@ const journeys = [
 
 export default function TravelPage() {
   return (
-    <main className="min-h-screen bg-[#171614] text-[#f4efe6]">
+    <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
       {/* HERO */}
-      <section className="relative flex min-h-[75vh] items-center overflow-hidden">
+      <section data-theme-reveal className="relative flex min-h-[75vh] items-center overflow-hidden">
         <Image
           src="/images/hero-travel.jpg"
           alt="A journey through the mountains"
@@ -67,7 +67,7 @@ export default function TravelPage() {
       </section>
 
       {/* TRAVEL PHILOSOPHY */}
-      <section className="px-6 py-20 md:py-28">
+      <section data-theme-reveal className="px-6 py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_2fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#d6b779]">
@@ -100,6 +100,7 @@ export default function TravelPage() {
 
       {/* JOURNEY CATEGORIES */}
       <section
+        data-theme-reveal
         id="journeys"
         className="border-y border-white/10 bg-[#1d1b19] px-6 py-20 md:py-24"
       >
@@ -138,7 +139,7 @@ export default function TravelPage() {
       </section>
 
       {/* PHOTOGRAPHY NOTE */}
-      <section className="px-6 py-20 md:py-28">
+      <section data-theme-reveal className="px-6 py-20 md:py-28">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#d6b779]">
             Through My Lens
@@ -161,7 +162,7 @@ export default function TravelPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="border-t border-white/10 bg-[#1d1b19] px-6 py-20 text-center">
+      <section data-theme-reveal className="border-t border-white/10 bg-[#1d1b19] px-6 py-20 text-center">
         <div className="mx-auto max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#d6b779]">
             From Roads to Pages

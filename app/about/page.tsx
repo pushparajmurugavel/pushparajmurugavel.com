@@ -3,9 +3,9 @@ import Link from "next/link";
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#171614] text-[#f4efe6]">
+    <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
       {/* HERO */}
-      <section className="border-b border-white/10 px-6 py-24 md:py-32">
+      <section data-theme-reveal className="border-b border-white/10 px-6 py-24 md:py-32">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
             About the Author
@@ -27,7 +27,7 @@ export default function AboutPage() {
       </section>
 
       {/* AUTHOR PROFILE */}
-      <section className="px-6 py-20 md:py-28">
+      <section data-theme-reveal className="px-6 py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
           <div className="mx-auto w-full max-w-md border border-[#c8a96b]/50 p-3">
             <Image
@@ -83,7 +83,7 @@ export default function AboutPage() {
       </section>
 
       {/* WRITING & TRAVEL */}
-      <section className="border-y border-white/10 bg-[#1d1b19] px-6 py-20">
+      <section data-theme-reveal className="border-y border-white/10 bg-[#1d1b19] px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
           <article className="border border-white/10 p-8 md:p-10">
             <p className="text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
@@ -132,7 +132,7 @@ export default function AboutPage() {
       </section>
 
       {/* BOOKS CTA */}
-      <section className="px-6 py-24 text-center">
+      <section data-theme-reveal className="px-6 py-24 text-center">
         <div className="mx-auto max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
             Discover My Books

@@ -1,40 +1,14 @@
 import Link from "next/link";
+import Image from "next/image";
 import AddToCartButton from "../components/AddToCartButton";
-const books = [
-  {
-    title: "Where the Miles Melt Away",
-    category: "Featured Book",
-    description:
-      "A story of love, distance, friendship, memories and the journeys that change us.",
-    status: "Available Soon",
-    price: 299,
-    featured: true,
-  },
-  {
-    title: "Upcoming Book",
-    category: "Coming Soon",
-    description:
-      "Another story is taking shape, waiting to find its way into the world.",
-    status: "Coming Soon",
-    price: null,
-    featured: false,
-  },
-  {
-    title: "More Stories",
-    category: "Future Releases",
-    description:
-      "New pages, new places and new stories to discover in the future.",
-    status: "Coming Soon",
-    price: null,
-    featured: false,
-  },
-];
+import { getCatalog } from "../../lib/catalog";
 
-export default function BooksPage() {
+export default async function BooksPage() {
+  const books = await getCatalog();
   return (
-    <main className="min-h-screen bg-[#171614] text-[#f4efe6]">
+    <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
       {/* HERO SECTION */}
-      <section className="border-b border-white/10 px-6 py-24 md:py-32">
+      <section data-theme-reveal className="border-b border-white/10 px-6 py-24 md:py-32">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
             The Author&apos;s Collection
@@ -72,6 +46,7 @@ export default function BooksPage() {
 
       {/* COLLECTION */}
       <section
+        data-theme-reveal
         id="collection"
         className="scroll-mt-24 px-6 py-20 md:py-28"
       >
@@ -99,7 +74,7 @@ export default function BooksPage() {
               >
                 {/* BOOK COVER */}
                 <div className="relative aspect-[3/4] overflow-hidden bg-[#211e1a] p-7">
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#c8a96b]/10 via-transparent to-black/40" />
+                  {book.cover_image_url ? <Image src={book.cover_image_url} alt={`Cover of ${book.title}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" unoptimized /> : <div className="absolute inset-0 bg-gradient-to-br from-[#1554a5]/35 via-transparent to-black/50" />}
 
                   <div className="relative flex h-full flex-col items-center justify-center border border-[#c8a96b]/50 px-5 text-center">
                     <p className="text-[10px] uppercase tracking-[0.35em] text-[#c8a96b]">
@@ -108,7 +83,7 @@ export default function BooksPage() {
 
                     <div className="my-6 h-px w-12 bg-[#c8a96b]" />
 
-                    {book.featured ? (
+                    {book.cover_image_url ? <span className="sr-only">{book.title}</span> : book.featured ? (
                       <h3 className="font-serif text-4xl leading-tight tracking-wide md:text-5xl">
                         THE
                         <br />
@@ -152,7 +127,7 @@ export default function BooksPage() {
 
                   <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
                     <div>
-                      {book.price ? (
+                      {book.status === "available" && book.price != null ? (
                         <>
                           <p className="text-xs text-[#817a70]">
                             Indicative Price
@@ -169,13 +144,14 @@ export default function BooksPage() {
                       )}
                     </div>
 
-                    {book.featured ? (
+                    {book.status === "available" && book.price != null ? (
   <AddToCartButton
-    id="the-miles-between-us"
+    id={book.id}
     title={book.title}
-    price={book.price ?? 299}
+    price={book.price}
+    image={book.cover_image_url || undefined}
   />
-) : (
+                    ) : (
   <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-[#aaa39a]">
     Coming Soon
   </span>
@@ -190,7 +166,7 @@ export default function BooksPage() {
       </section>
 
       {/* FEATURED BOOK */}
-      <section className="border-y border-white/10 bg-[#1d1b19] px-6 py-20 md:py-28">
+      <section data-theme-reveal className="border-y border-white/10 bg-[#1d1b19] px-6 py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
@@ -273,7 +249,7 @@ export default function BooksPage() {
       </section>
 
       {/* AUTHOR CTA */}
-      <section className="px-6 py-20 text-center md:py-24">
+      <section data-theme-reveal className="px-6 py-20 text-center md:py-24">
         <div className="mx-auto max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
             More Than Words

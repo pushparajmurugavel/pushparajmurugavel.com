@@ -2,15 +2,9 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import Razorpay from "razorpay";
 import { supabaseAdmin } from "../../../lib/supabaseAdmin";
+import { getCatalog } from "../../../lib/catalog";
 
 export const runtime = "nodejs";
-
-const BOOKS: Record<string, { title: string; price: number }> = {
-  "the-miles-between-us": {
-    title: "Where the Miles Melt Away",
-    price: 299,
-  },
-};
 
 export async function POST(request: Request) {
   try {
@@ -31,8 +25,7 @@ export async function POST(request: Request) {
       razorpay_payment_id,
       razorpay_signature,
       customer,
-      bookId,
-      quantity,
+      items: requestedItems,
     } = body;
 
     // Validate payment details
@@ -68,27 +61,17 @@ export async function POST(request: Request) {
       );
     }
 
-    // Validate book and quantity
-    if (
-      typeof bookId !== "string" ||
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity > 10
-    ) {
+    if (!Array.isArray(requestedItems) || !requestedItems.length || requestedItems.length > 10 || requestedItems.some((item: any) => typeof item?.bookId !== "string" || !Number.isInteger(Number(item.quantity)) || Number(item.quantity) < 1 || Number(item.quantity) > 10)) {
       return NextResponse.json(
-        { success: false, message: "Invalid book or quantity." },
+        { success: false, message: "Invalid cart items." },
         { status: 400 }
       );
     }
-
-    const book = BOOKS[bookId];
-
-    if (!book) {
-      return NextResponse.json(
-        { success: false, message: "Book not found." },
-        { status: 404 }
-      );
-    }
+    const ids = [...new Set(requestedItems.map((item: any) => item.bookId))];
+    const { data: rows, error: catalogError } = await supabaseAdmin.from("books").select("id,title,price,status").in("id", ids).eq("published", true);
+    const catalog = catalogError ? await getCatalog() : (rows || []).map((b) => ({ ...b, price: b.price == null ? null : Number(b.price) }));
+    const resolved = requestedItems.map((item: any) => ({ book: catalog.find((b) => b.id === item.bookId), quantity: Number(item.quantity) }));
+    if (resolved.some(({ book }) => !book || book.status !== "available" || book.price == null)) return NextResponse.json({ success: false, message: "One or more books are unavailable." }, { status: 400 });
 
     // Verify Razorpay signature
     const generatedSignature = crypto
@@ -139,11 +122,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // Calculate amount using server-side book price
-    const subtotal = book.price * quantity;
+    const subtotal = resolved.reduce((sum, { book, quantity }) => sum + Number(book!.price) * quantity, 0);
     const shippingCost = 0;
     const total = subtotal + shippingCost;
-    const expectedAmountInPaise = total * 100;
+    const expectedAmountInPaise = Math.round(total * 100);
 
     if (payment.amount !== expectedAmountInPaise) {
       return NextResponse.json(
@@ -153,14 +135,7 @@ export async function POST(request: Request) {
     }
 
     // Prepare order items for JSONB column
-    const items = [
-      {
-        book_id: bookId,
-        book_title: book.title,
-        quantity,
-        price: book.price,
-      },
-    ];
+    const items = resolved.map(({ book, quantity }) => ({ book_id: book!.id, book_title: book!.title, quantity, price: Number(book!.price) }));
 
     // Check whether this Razorpay order already exists
     const { data: existingOrder, error: lookupError } =

@@ -1,620 +1,242 @@
 import Image from "next/image";
+import ScrollReveal from "./components/ScrollReveal";
+import AddToCartButton from "./components/AddToCartButton";
+import { getCatalog } from "../lib/catalog";
 
-export default function Home() {
+export default async function Home() {
+  const books = await getCatalog();
   return (
-    <main>
-
-      {/* =====================================================
-          HERO SECTION
-      ====================================================== */}
-
+    <main className="bookmax-page">
       <section
         id="home"
-        className="relative min-h-[calc(100vh-90px)] overflow-hidden bg-cover bg-center"
+        className="bookmax-hero"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(10, 9, 8, 0.68) 0%, rgba(10, 9, 8, 0.46) 38%, rgba(10, 9, 8, 0.20) 70%, rgba(10, 9, 8, 0.10) 100%), url('/images/hero-travel.jpg')",
-          backgroundPosition: "center center",
+            "linear-gradient(110deg, rgba(6,28,67,.94) 0%, rgba(11,81,187,.78) 50%, rgba(5,25,61,.94) 100%), url('/images/hero-travel.jpg')",
         }}
       >
-
-        {/* Subtle gold glow */}
-        <div className="pointer-events-none absolute right-[-10%] top-[15%] h-[500px] w-[500px] rounded-full bg-[#8f6b35]/10 blur-[140px]" />
-
-        {/* HERO CONTENT */}
-        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-90px)] max-w-7xl items-center px-6 py-20">
-
-          <div className="max-w-[680px]">
-
-            <p className="mb-6 text-xs font-semibold uppercase tracking-[0.45em] text-[#c8a96b]">
-              Stories. Journeys. Emotions.
-            </p>
-
-            <h1 className="max-w-[680px] font-serif text-6xl leading-[0.95] tracking-[-0.04em] text-[#f4efe6] md:text-7xl lg:text-8xl">
-
-              Some journeys
-              <br />
-
-              <span className="text-[#c8a96b]">
-                change you forever.
-              </span>
-
-            </h1>
-
-            <p className="mt-8 max-w-xl text-lg leading-8 text-[#d3ccc1]">
-              I write about love, life, friendship, distance, memories,
-              and the roads that lead us to ourselves.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-
-              {/* EXPLORE BOOKS */}
-              <a
-                href="#books"
-                className="inline-flex items-center justify-center rounded-full bg-[#c8a96b] px-7 py-4 text-sm font-semibold text-[#171614] transition-transform duration-300 hover:-translate-y-1"
-              >
-                Explore My Books →
-              </a>
-
-              {/* WATCH MY JOURNEY */}
-              <a
-                href="#travel"
-                className="inline-flex items-center justify-center rounded-full border border-[#c8a96b] bg-transparent px-7 py-4 text-sm font-semibold text-[#f4efe6] transition-colors duration-300 hover:bg-[#c8a96b] hover:text-[#171614]"
-              >
-                Watch My Journey
-              </a>
-
-            </div>
-
+        <div className="hero-grain" aria-hidden="true" />
+        <ScrollReveal className="hero-copy">
+          <p className="eyebrow">Stories. Journeys. Emotions.</p>
+          <h1>
+            Some journeys
+            <br />
+            <span>change you forever.</span>
+          </h1>
+          <p className="hero-description">
+            I write about love, life, friendship, distance, memories,
+            and the roads that lead us to ourselves.
+          </p>
+          <div className="hero-actions">
+            <a href="#books" className="theme-button theme-button-dark">
+              Explore My Books <span aria-hidden="true">→</span>
+            </a>
+            <a href="#travel" className="theme-button theme-button-outline">
+              Watch My Journey
+            </a>
           </div>
-
+        </ScrollReveal>
+        <div className="hero-book-art" aria-hidden="true">
+          <div className="hero-book-cover">
+            <div className="hero-book-cover-frame">
+              <p>A Novel</p>
+              <h2>THE<br />MILES<br />BETWEEN<br />US</h2>
+              <span>A Journey of Love,<br />Distance and Destiny</span>
+              <small>Pushparaj Murugavel</small>
+            </div>
+          </div>
         </div>
+        <span className="hero-side-note" aria-hidden="true">Featured Book</span>
+        <a className="hero-scroll-cue" href="#about" aria-label="Scroll to About the Author">
+          <span />
+        </a>
       </section>
 
-
-      {/* =====================================================
-          ABOUT AUTHOR
-      ====================================================== */}
-
-      <section
-        id="about"
-        className="bg-[#f4efe6] px-6 py-24 text-[#171614]"
-      >
-
-        <div className="mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-2">
-
-          {/* AUTHOR PHOTO */}
-
-          <div className="relative mx-auto w-full max-w-md">
-
-            <div className="border border-[#c8a96b] p-2">
-
+      <section id="about" className="author-section theme-section theme-section-light">
+        <div className="theme-container author-layout">
+          <ScrollReveal className="author-visual">
+            <div className="author-photo-stack">
+              <div className="author-photo-layer author-photo-layer-back" aria-hidden="true" />
+              <div className="author-photo-layer author-photo-layer-mid" aria-hidden="true" />
               <Image
                 src="/images/pushparaj-author.jpg"
                 alt="Pushparaj Murugavel"
                 width={1023}
                 height={1538}
-                className="h-auto w-full object-cover"
+                className="author-photo"
                 priority
               />
-
+              <span className="author-photo-label">The Author</span>
             </div>
+          </ScrollReveal>
 
-            {/* AUTHOR LABEL */}
-
-            <div className="absolute -bottom-4 right-[-10px] bg-[#c8a96b] px-7 py-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#171614]">
-              The Author
-            </div>
-
-          </div>
-
-
-          {/* ABOUT CONTENT */}
-
-          <div>
-
-            <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#9f7b3f]">
-              About The Author
-            </p>
-
-            <h2 className="mt-6 font-serif text-5xl leading-tight md:text-6xl">
-
+          <ScrollReveal className="author-copy" delay={120}>
+            <p className="eyebrow eyebrow-blue">About The Author</p>
+            <h2>
               Words.
               <br />
-
               Roads.
               <br />
-
-              <span className="text-[#9f7b3f]">
-                Real Life.
-              </span>
-
+              <span>Real Life.</span>
             </h2>
-
-            <div className="mt-8 h-px w-16 bg-[#c8a96b]" />
-
-            <p className="mt-8 max-w-xl text-lg leading-8 text-[#49443e]">
+            <div className="theme-rule" />
+            <p className="body-copy">
               I am Pushparaj Murugavel — a writer, traveller, and storyteller.
               My stories are born from real conversations, quiet moments,
               meaningful places, relationships, memories, and the beautiful
               chaos of everyday life.
             </p>
-
-            <p className="mt-6 max-w-xl text-lg leading-8 text-[#49443e]">
+            <p className="body-copy">
               When I am not writing, I am often on the road, collecting
               experiences, photographs, and stories that eventually find
               their way onto a page.
             </p>
-
-
-            {/* SIGNATURE */}
-
-            <p
-              className="mt-8 text-4xl text-[#171614]"
-              style={{
-                fontFamily:
-                  "var(--font-dancing-script), 'Brush Script MT', 'Segoe Script', cursive",
-              }}
-            >
-              Pushparaj Murugavel
-            </p>
-
-
-            {/* KNOW MORE BUTTON */}
-
-            <a
-              href="#contact"
-              className="mt-8 inline-flex items-center justify-center rounded-full bg-[#171614] px-7 py-4 text-sm font-semibold text-[#f4efe6] transition-transform duration-300 hover:-translate-y-1"
-            >
-              Know More About Me →
+            <p className="author-signature">Pushparaj Murugavel</p>
+            <a href="#contact" className="theme-button theme-button-black">
+              Know More About Me <span aria-hidden="true">→</span>
             </a>
-
-          </div>
-
+          </ScrollReveal>
         </div>
-
       </section>
 
-
-      {/* =====================================================
-          WRITING
-      ====================================================== */}
-
-      <section
-        id="writing"
-        className="bg-[#171614] px-6 py-24 text-[#f4efe6]"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
-            From My Notebook
-          </p>
-
-          <h2 className="mt-5 max-w-3xl font-serif text-5xl leading-tight md:text-6xl">
-            Stories that begin with a thought.
-          </h2>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#aaa39a]">
-            Ideas, reflections, observations, poems, and stories shaped by
-            everyday life.
-          </p>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          BOOKS
-      ====================================================== */}
-
-      <section
-        id="books"
-        className="bg-[#f4efe6] px-6 py-24 text-[#171614]"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#9f7b3f]">
-            My Books
-          </p>
-
-          <div className="mt-5 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-
-            <h2 className="font-serif text-5xl md:text-6xl">
-              Stories worth carrying with you.
-            </h2>
-
-            <a
-              href="#books"
-              className="text-sm font-semibold text-[#9f7b3f] transition-colors hover:text-[#171614]"
-            >
-              View All Books →
+      <section id="books" className="books-section theme-section theme-section-paper">
+        <div className="theme-container">
+          <ScrollReveal className="section-heading books-heading">
+            <div>
+              <p className="eyebrow eyebrow-blue">My Books</p>
+              <h2>Stories worth carrying with you.</h2>
+            </div>
+            <a href="#books" className="text-link">
+              View All Books <span aria-hidden="true">→</span>
             </a>
+          </ScrollReveal>
 
+          <div className="books-grid">
+            {books.slice(0, 3).map((book, index) => <ScrollReveal key={book.id} className={`book-card${book.featured ? " book-card-featured" : ""}`} delay={index * 90}>
+              <article>
+                {book.cover_image_url ? <div className="book-cover" style={{ backgroundImage: `url("${book.cover_image_url}")`, backgroundSize: "cover", backgroundPosition: "center" }} /> : <div className={`book-cover ${book.status === "available" ? "book-cover-main" : "book-cover-coming"}`}><div className="book-cover-frame"><p className="book-cover-kicker">{book.category}</p><h3>{book.title}</h3><p className="book-cover-author">Pushparaj Murugavel</p></div></div>}
+                <div className="book-card-details"><h3>{book.title}</h3><p>{book.description}</p><div className="book-card-bottom">{book.status === "available" && book.price != null ? <><span className="book-price">&#8377;{book.price.toLocaleString("en-IN")}</span><AddToCartButton id={book.id} title={book.title} price={book.price} image={book.cover_image_url || undefined} /></> : <span className="coming-label">Coming Soon</span>}</div></div>
+              </article>
+            </ScrollReveal>)}
           </div>
-
-
-          {/* BOOK GRID */}
-
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-
-
-            {/* Where the Miles Melt Away */}
-
-            <article className="premium-card overflow-hidden border border-[#d8cdbd] bg-white">
-
-              <div className="flex aspect-[3/4] items-center justify-center bg-[#171614] p-10">
-
-                <div className="flex h-full w-full flex-col items-center justify-center border border-[#c8a96b]/50 px-6 text-center">
-
-                  <p className="text-xs uppercase tracking-[0.35em] text-[#c8a96b]">
-                    A Novel
-                  </p>
-
-                  <h3 className="mt-8 font-serif text-3xl text-[#f4efe6]">
-                    THE
-                    <br />
-                    MILES
-                    <br />
-                    BETWEEN
-                    <br />
-                    US
-                  </h3>
-
-                  <p className="mt-8 text-xs uppercase tracking-[0.25em] text-[#aaa39a]">
-                    Pushparaj Murugavel
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="p-7">
-
-                <h3 className="font-serif text-2xl">
-                  Where the Miles Melt Away
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#6c665f]">
-                  A journey of love, distance, friendship and destiny.
-                </p>
-
-                <div className="mt-6 flex items-center justify-between">
-
-                  <span className="text-lg font-semibold">
-                    ₹299
-                  </span>
-
-                  <a
-                    href="#contact"
-                    className="rounded-full bg-[#171614] px-5 py-3 text-sm font-semibold text-[#f4efe6] transition-transform duration-300 hover:-translate-y-1"
-                  >
-                    Buy Now
-                  </a>
-
-                </div>
-
-              </div>
-
-            </article>
-
-
-            {/* UPCOMING BOOK */}
-
-            <article className="premium-card overflow-hidden border border-[#d8cdbd] bg-white">
-
-              <div className="flex aspect-[3/4] items-center justify-center bg-[#e8e0d4]">
-
-                <div className="text-center">
-
-                  <p className="text-xs uppercase tracking-[0.35em] text-[#9f7b3f]">
-                    Coming Soon
-                  </p>
-
-                  <h3 className="mt-5 font-serif text-3xl text-[#6f665c]">
-                    More
-                    <br />
-                    Stories
-                  </h3>
-
-                </div>
-
-              </div>
-
-              <div className="p-7">
-
-                <h3 className="font-serif text-2xl">
-                  Upcoming Book
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#6c665f]">
-                  Another journey is taking shape.
-                </p>
-
-                <div className="mt-6">
-
-                  <span className="text-sm font-semibold uppercase tracking-wider text-[#9f7b3f]">
-                    Coming Soon
-                  </span>
-
-                </div>
-
-              </div>
-
-            </article>
-
-
-            {/* FUTURE BOOK */}
-
-            <article className="premium-card overflow-hidden border border-[#d8cdbd] bg-white">
-
-              <div className="flex aspect-[3/4] items-center justify-center bg-[#e8e0d4]">
-
-                <div className="text-center">
-
-                  <p className="text-xs uppercase tracking-[0.35em] text-[#9f7b3f]">
-                    Coming Soon
-                  </p>
-
-                  <h3 className="mt-5 font-serif text-3xl text-[#6f665c]">
-                    A Story
-                    <br />
-                    Unwritten
-                  </h3>
-
-                </div>
-
-              </div>
-
-              <div className="p-7">
-
-                <h3 className="font-serif text-2xl">
-                  More Stories
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#6c665f]">
-                  New pages. New places. New stories.
-                </p>
-
-                <div className="mt-6">
-
-                  <span className="text-sm font-semibold uppercase tracking-wider text-[#9f7b3f]">
-                    Coming Soon
-                  </span>
-
-                </div>
-
-              </div>
-
-            </article>
-
-          </div>
-
         </div>
-
       </section>
-
-
-      {/* =====================================================
-          FEATURED BOOK
-      ====================================================== */}
-
-      <section className="bg-[#171614] px-6 py-24 text-[#f4efe6]">
-
-        <div className="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
-
-          <div>
-
-            <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
-              Featured Book
-            </p>
-
-            <h2 className="mt-6 font-serif text-5xl md:text-6xl">
-              Where the Miles Melt Away
-            </h2>
-
-            <p className="mt-5 text-xl italic text-[#d8bd8a]">
-              A journey of love, distance and destiny.
-            </p>
-
-            <div className="mt-8 h-px w-16 bg-[#c8a96b]" />
-
-            <p className="mt-8 max-w-xl text-lg leading-8 text-[#aaa39a]">
+      <section className="featured-book-section theme-section theme-section-dark">
+        <div className="theme-container featured-book-layout">
+          <ScrollReveal className="featured-book-copy">
+            <p className="eyebrow">Featured Book</p>
+            <h2>Where the Miles Melt Away</h2>
+            <p className="featured-book-subtitle">A journey of love, distance and destiny.</p>
+            <div className="theme-rule" />
+            <p className="body-copy body-copy-muted">
               Some distances are measured in miles. Others are measured in
               memories, silence, waiting, and the moments we never forget.
             </p>
-
-            <p className="mt-5 max-w-xl text-lg leading-8 text-[#aaa39a]">
+            <p className="body-copy body-copy-muted">
               Where the Miles Melt Away is a story about relationships, roads,
               choices, emotions, and the people who remain with us even when
               life takes us far apart.
             </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-
-              <a
-                href="#contact"
-                className="rounded-full bg-[#c8a96b] px-7 py-4 text-sm font-semibold text-[#171614] transition-transform duration-300 hover:-translate-y-1"
-              >
-                Order Now →
+            <div className="hero-actions">
+              <a href="#contact" className="theme-button theme-button-blue">
+                Order Now <span aria-hidden="true">→</span>
               </a>
-
-              <a
-                href="#contact"
-                className="rounded-full border border-[#c8a96b] px-7 py-4 text-sm font-semibold text-[#f4efe6] transition-colors duration-300 hover:bg-[#c8a96b] hover:text-[#171614]"
-              >
+              <a href="#contact" className="theme-button theme-button-outline">
                 Read a Sample
               </a>
-
             </div>
-
-          </div>
-
-
-          {/* BOOK VISUAL */}
-
-          <div className="flex justify-center">
-
-            <div className="relative">
-
-              <div className="flex h-[480px] w-[310px] items-center justify-center bg-gradient-to-b from-[#34302b] to-[#11100f] p-8 shadow-2xl">
-
-                <div className="flex h-full w-full flex-col items-center justify-center border border-[#c8a96b]/50 text-center">
-
-                  <p className="text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
-                    The
-                  </p>
-
-                  <h3 className="mt-5 font-serif text-4xl text-[#f4efe6]">
-                    MILES
-                    <br />
-                    BETWEEN
-                    <br />
-                    US
-                  </h3>
-
-                  <p className="mt-10 text-xs uppercase tracking-[0.25em] text-[#aaa39a]">
-                    A Journey of Love,
-                    <br />
-                    Distance and Destiny
-                  </p>
-
-                  <p
-                    className="mt-10 text-2xl text-[#d8bd8a]"
-                    style={{
-                      fontFamily:
-                        "var(--font-dancing-script), 'Brush Script MT', cursive",
-                    }}
-                  >
-                    Pushparaj Murugavel
-                  </p>
-
-                </div>
-
+          </ScrollReveal>
+          <ScrollReveal className="featured-book-art" delay={120}>
+            <div className="featured-book-shadow featured-book-shadow-one" aria-hidden="true" />
+            <div className="featured-book-shadow featured-book-shadow-two" aria-hidden="true" />
+            <div className="featured-book-cover">
+              <div className="featured-book-frame">
+                <p className="book-cover-kicker">The</p>
+                <h3>MILES<br />BETWEEN<br />US</h3>
+                <p className="featured-cover-caption">A Journey of Love,<br />Distance and Destiny</p>
+                <p className="featured-cover-signature">Pushparaj Murugavel</p>
               </div>
-
             </div>
-
-          </div>
-
+          </ScrollReveal>
         </div>
-
       </section>
 
+      <section className="stories-section theme-section theme-section-paper">
+        <div className="theme-container stories-grid">
+          <ScrollReveal className="topic-card topic-card-writing" id="writing">
+            <div className="topic-card-front">
+              <p className="eyebrow">From My Notebook</p>
+              <h2>Stories that begin with a thought.</h2>
+              <span className="topic-card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div className="topic-card-back">
+              <p className="eyebrow">From My Notebook</p>
+              <h2>Stories that begin with a thought.</h2>
+              <p className="body-copy body-copy-muted">
+                Ideas, reflections, observations, poems, and stories shaped by
+                everyday life.
+              </p>
+            </div>
+          </ScrollReveal>
 
-      {/* =====================================================
-          TRAVEL
-      ====================================================== */}
+          <ScrollReveal className="topic-card topic-card-travel" id="travel" delay={100}>
+            <div className="topic-card-front">
+              <p className="eyebrow">Travel</p>
+              <h2>The road is part of the story.</h2>
+              <span className="topic-card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div className="topic-card-back">
+              <p className="eyebrow">Travel</p>
+              <h2>The road is part of the story.</h2>
+              <p className="body-copy body-copy-muted">
+                I travel not to escape, but to understand life better.
+                Every road leaves behind a memory, a photograph, and sometimes
+                a story waiting to be written.
+              </p>
+              <a href="#contact" className="theme-button theme-button-blue">
+                Explore My Travel Stories <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </ScrollReveal>
 
-      <section
-        id="travel"
-        className="bg-[#171614] px-6 py-24 text-[#f4efe6]"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
-            Travel
-          </p>
-
-          <h2 className="mt-5 font-serif text-5xl md:text-6xl">
-            The road is part of the story.
-          </h2>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#aaa39a]">
-            I travel not to escape, but to understand life better.
-            Every road leaves behind a memory, a photograph, and sometimes
-            a story waiting to be written.
-          </p>
-
-          <a
-            href="#contact"
-            className="mt-8 inline-flex rounded-full border border-[#c8a96b] px-7 py-4 text-sm font-semibold text-[#f4efe6] transition-colors duration-300 hover:bg-[#c8a96b] hover:text-[#171614]"
-          >
-            Explore My Travel Stories →
-          </a>
-
+          <ScrollReveal className="topic-card topic-card-media" id="media" delay={200}>
+            <div className="topic-card-front">
+              <p className="eyebrow">Media &amp; Events</p>
+              <h2>Let&apos;s share a story together.</h2>
+              <span className="topic-card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div className="topic-card-back">
+              <p className="eyebrow">Media &amp; Events</p>
+              <h2>Let&apos;s share a story together.</h2>
+              <p className="body-copy body-copy-muted">
+                For literary events, speaking opportunities, interviews,
+                workshops, collaborations, or author appearances, get in touch.
+              </p>
+              <a href="#contact" className="theme-button theme-button-blue">
+                Invite the Author <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </ScrollReveal>
         </div>
-
       </section>
 
-
-      {/* =====================================================
-          MEDIA & EVENTS
-      ====================================================== */}
-
-      <section
-        id="media"
-        className="bg-[#f4efe6] px-6 py-24 text-[#171614]"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#9f7b3f]">
-            Media & Events
-          </p>
-
-          <h2 className="mt-5 max-w-4xl font-serif text-5xl leading-tight md:text-6xl">
-            Let&apos;s share a story together.
-          </h2>
-
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-[#49443e]">
-            For literary events, speaking opportunities, interviews,
-            workshops, collaborations, or author appearances, get in touch.
-          </p>
-
-
-          {/* ALWAYS VISIBLE BUTTON */}
-
-          <a
-            href="#contact"
-            className="mt-10 inline-flex items-center justify-center rounded-full border border-[#c8a96b] bg-[#171614] px-8 py-4 text-sm font-semibold text-[#f4efe6] transition-colors duration-300 hover:bg-[#c8a96b] hover:text-[#171614]"
-          >
-            Invite the Author →
-          </a>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          CONTACT
-      ====================================================== */}
-
-      <section
-        id="contact"
-        className="bg-[#171614] px-6 py-24 text-[#f4efe6]"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
-            Contact
-          </p>
-
-          <h2 className="mt-5 font-serif text-5xl md:text-6xl">
-            Let&apos;s stay connected.
-          </h2>
-
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-[#aaa39a]">
+      <section id="contact" className="contact-banner theme-section">
+        <div className="contact-banner-overlay" aria-hidden="true" />
+        <ScrollReveal className="contact-banner-content">
+          <p className="eyebrow">Contact</p>
+          <h2>Let&apos;s stay connected.</h2>
+          <p className="body-copy body-copy-muted">
             For books, collaborations, media enquiries, speaking events,
             or simply to say hello, I would love to hear from you.
           </p>
-
           <a
             href="mailto:hello@pushparajmurugavel.com"
-            className="mt-10 inline-flex items-center justify-center rounded-full border border-[#c8a96b] px-8 py-4 text-sm font-semibold text-[#f4efe6] transition-colors duration-300 hover:bg-[#c8a96b] hover:text-[#171614]"
+            className="theme-button theme-button-outline"
           >
-            Get In Touch →
+            Get In Touch <span aria-hidden="true">→</span>
           </a>
-
-        </div>
-
+        </ScrollReveal>
       </section>
-
-</main>
+    </main>
   );
 }

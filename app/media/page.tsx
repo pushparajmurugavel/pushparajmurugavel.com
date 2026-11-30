@@ -26,9 +26,9 @@ const opportunities = [
 
 export default function MediaPage() {
   return (
-    <main className="min-h-screen bg-[#171614] text-[#f4efe6]">
+    <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/10 px-6 py-28 md:py-36">
+      <section data-theme-reveal className="relative overflow-hidden border-b border-white/10 px-6 py-28 md:py-36">
         <div className="pointer-events-none absolute right-[-8rem] top-[-8rem] h-[28rem] w-[28rem] rounded-full bg-[#c8a96b]/10 blur-[120px]" />
 
         <div className="relative mx-auto max-w-7xl">
@@ -59,7 +59,7 @@ export default function MediaPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="px-6 py-20 md:py-24">
+      <section data-theme-reveal className="px-6 py-20 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_2fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
@@ -92,6 +92,7 @@ export default function MediaPage() {
 
       {/* OPPORTUNITIES */}
       <section
+        data-theme-reveal
         id="opportunities"
         className="border-y border-white/10 bg-[#1d1b19] px-6 py-20 md:py-24"
       >
@@ -141,7 +142,7 @@ export default function MediaPage() {
       </section>
 
       {/* INVITATION */}
-      <section className="px-6 py-24 md:py-32">
+      <section data-theme-reveal className="px-6 py-24 md:py-32">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
             Invite the Author

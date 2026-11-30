@@ -15,8 +15,6 @@ declare global {
   }
 }
 
-const BOOK_ID = "the-miles-between-us";
-
 export default function CheckoutPage() {
   const { cartItems, subtotal } = useCart();
 
@@ -36,18 +34,6 @@ export default function CheckoutPage() {
   ) {
     event.preventDefault();
     setMessage("");
-
-    if (cartItems.length !== 1) {
-      setMessage(
-        "Please keep only Where the Miles Melt Away in your cart."
-      );
-      return;
-    }
-
-    if (cartItems[0].id !== BOOK_ID) {
-      setMessage("Invalid book in cart.");
-      return;
-    }
 
     const form = event.currentTarget;
 
@@ -115,8 +101,7 @@ export default function CheckoutPage() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            bookId: BOOK_ID,
-            quantity: cartItems[0].quantity,
+            items: cartItems.map((item) => ({ bookId: item.id, quantity: item.quantity })),
           }),
         }
       );
@@ -146,7 +131,7 @@ export default function CheckoutPage() {
         amount: orderData.amount,
         currency: orderData.currency,
         name: "Pushparaj Murugavel",
-        description: "Where the Miles Melt Away",
+        description: `${totalItems} book${totalItems === 1 ? "" : "s"} from Pushparaj Murugavel`,
         order_id: orderData.orderId,
 
         prefill: {
@@ -200,8 +185,7 @@ export default function CheckoutPage() {
                   razorpay_order_id: orderId,
                   razorpay_payment_id: paymentId,
                   razorpay_signature: signature,
-                  bookId: BOOK_ID,
-                  quantity: cartItems[0].quantity,
+                  items: cartItems.map((item) => ({ bookId: item.id, quantity: item.quantity })),
                   customer: {
                     fullName,
                     email,

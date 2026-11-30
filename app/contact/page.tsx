@@ -30,9 +30,9 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#171614] text-[#f4efe6]">
+    <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/10 px-6 py-24 md:py-32">
+      <section data-theme-reveal className="relative overflow-hidden border-b border-white/10 px-6 py-24 md:py-32">
         <div className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[#c8a96b]/10 blur-[120px]" />
 
         <div className="relative mx-auto max-w-7xl">
@@ -55,7 +55,7 @@ export default function ContactPage() {
       </section>
 
       {/* CONTACT CONTENT */}
-      <section className="px-6 py-20 md:py-28">
+      <section data-theme-reveal className="px-6 py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           {/* LEFT */}
           <div>
@@ -213,7 +213,7 @@ export default function ContactPage() {
       </section>
 
       {/* CLOSING */}
-      <section className="border-t border-white/10 bg-[#1d1b19] px-6 py-16 text-center">
+      <section data-theme-reveal className="border-t border-white/10 bg-[#1d1b19] px-6 py-16 text-center">
         <p className="font-serif text-2xl text-[#d8bd8a]">
           Thank you for being here.
         </p>

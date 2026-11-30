@@ -15,9 +15,9 @@ export default function CartPage() {
     `₹${price.toLocaleString("en-IN")}`;
 
   return (
-    <main className="min-h-screen bg-[#171614] text-[#f4efe6]">
+    <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
       {/* HERO */}
-      <section className="border-b border-white/10 px-6 py-20 md:py-28">
+      <section data-theme-reveal className="border-b border-white/10 px-6 py-20 md:py-28">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
             Your Collection
@@ -34,7 +34,7 @@ export default function CartPage() {
       </section>
 
       {/* CART CONTENT */}
-      <section className="px-6 py-16 md:py-24">
+      <section data-theme-reveal className="px-6 py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.5fr_1fr]">
           {/* CART ITEMS */}
           <div className="space-y-5">
@@ -194,7 +194,7 @@ export default function CartPage() {
       </section>
 
       {/* CONTINUE SHOPPING */}
-      <section className="border-t border-white/10 bg-[#1d1b19] px-6 py-12 text-center">
+      <section data-theme-reveal className="border-t border-white/10 bg-[#1d1b19] px-6 py-12 text-center">
         <Link
           href="/books"
           className="text-sm font-semibold text-[#d8bd8a] transition-colors hover:text-[#f4efe6]"
