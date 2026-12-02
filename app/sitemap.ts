@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://pushparajmurugavel.com";
+const siteUrl = "https://www.pushparajmurugavel.com";
 const publicPages = [
   "",
   "/about",

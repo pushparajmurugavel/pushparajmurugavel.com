@@ -13,7 +13,7 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://pushparajmurugavel.com"),
+  metadataBase: new URL("https://www.pushparajmurugavel.com"),
   title: {
     default: "Pushparaj Murugavel | Writer. Traveller. Storyteller.",
     template: "%s | Pushparaj Murugavel",

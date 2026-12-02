@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin", "/dashboard", "/login", "/register", "/cart", "/checkout", "/order-success", "/api/"],
     },
-    sitemap: "https://pushparajmurugavel.com/sitemap.xml",
+    sitemap: "https://www.pushparajmurugavel.com/sitemap.xml",
   };
 }
