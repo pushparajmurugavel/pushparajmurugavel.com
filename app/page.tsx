@@ -5,6 +5,8 @@ import BuyNowButton from "./components/BuyNowButton";
 import StoryPreviewButton from "./components/StoryPreviewButton";
 import { getCatalog } from "../lib/catalog";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const books = await getCatalog();
   const featuredBook = books.find((book) => book.featured && book.status === "available" && book.price != null) ?? {

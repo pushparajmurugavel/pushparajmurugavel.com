@@ -3,6 +3,8 @@ import Image from "next/image";
 import AddToCartButton from "../components/AddToCartButton";
 import { getCatalog } from "../../lib/catalog";
 
+export const dynamic = "force-dynamic";
+
 export default async function BooksPage() {
   const books = await getCatalog();
   return (
