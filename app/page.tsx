@@ -15,8 +15,19 @@ export default async function Home() {
     price: 299,
     cover_image_url: "/images/book-covers/where-the-miles-melt-away-front.png",
   };
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Pushparaj Murugavel",
+    alternateName: "Pushparaj Murugavel Official Website",
+    url: "https://www.pushparajmurugavel.com/",
+  };
   return (
     <main className="bookmax-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }}
+      />
       <section
         id="home"
         className="bookmax-hero"

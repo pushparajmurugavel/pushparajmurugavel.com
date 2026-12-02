@@ -1,9 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About the Author",
+  description: "Meet Pushparaj Murugavel, author of Where the Miles Melt Away, writer and traveller. Explore his books, stories, journeys and official Instagram profile.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
+  const profileSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      "@id": "https://www.pushparajmurugavel.com/about#person",
+      name: "Pushparaj Murugavel",
+      alternateName: "pushparajmurugavel",
+      description: "Author, writer and traveller, and the author of Where the Miles Melt Away.",
+      jobTitle: ["Author", "Writer", "Traveller"],
+      url: "https://www.pushparajmurugavel.com/about",
+      image: "https://www.pushparajmurugavel.com/images/pushparaj-author.jpg",
+      sameAs: ["https://www.instagram.com/pushparajmurugavel/"],
+    },
+  };
   return (
     <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema).replace(/</g, "\\u003c") }}
+      />
       {/* HERO */}
       <section data-theme-reveal className="border-b border-white/10 px-6 py-24 md:py-32">
         <div className="mx-auto max-w-7xl">
@@ -68,6 +94,15 @@ export default function AboutPage() {
               Through my books and personal writing, I hope to create
               stories that readers can connect with in their own lives.
             </p>
+
+            <a
+              href="https://www.instagram.com/pushparajmurugavel/"
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="mt-7 inline-flex items-center gap-2 border-b border-[#c8a96b] pb-2 text-sm font-semibold text-[#d8bd8a] hover:text-[#f4efe6]"
+            >
+              Follow @pushparajmurugavel on Instagram <span aria-hidden="true">↗</span>
+            </a>
 
             <p
               className="mt-8 text-4xl text-[#d8bd8a]"
