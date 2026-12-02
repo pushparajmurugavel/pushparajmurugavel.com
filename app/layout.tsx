@@ -13,12 +13,20 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://pushparajmurugavel.com"),
   title: {
     default: "Pushparaj Murugavel | Writer. Traveller. Storyteller.",
     template: "%s | Pushparaj Murugavel",
   },
   description:
     "Explore the books, writing, journeys and stories of Pushparaj Murugavel.",
+  openGraph: {
+    type: "website",
+    siteName: "Pushparaj Murugavel",
+    title: "Pushparaj Murugavel | Writer. Traveller. Storyteller.",
+    description: "Explore the books, writing, journeys and stories of Pushparaj Murugavel.",
+    images: ["/images/book-covers/where-the-miles-melt-away-front.png"],
+  },
 };
 
 const navigation = [
