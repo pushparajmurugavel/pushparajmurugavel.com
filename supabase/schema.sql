@@ -83,7 +83,7 @@ insert into public.book_categories(name,slug,description,sort_order) values
 on conflict (slug) do nothing;
 insert into public.books(id,slug,title,description,price,status,featured,published,sort_order)
 values
- ('the-miles-between-us','where-the-miles-melt-away','Where the Miles Melt Away','A story of love, distance, friendship, memories and the journeys that change us.',299,'available',true,true,0),
+ ('the-miles-between-us','where-the-miles-melt-away','Where the Miles Melt Away','A story of love, distance, friendship, memories and the journeys that change us.',399,'available',true,true,0),
  ('upcoming-book','upcoming-book','Upcoming Book','Another story is taking shape, waiting to find its way into the world.',null,'coming_soon',false,true,1),
  ('more-stories','more-stories','More Stories','New pages, new places and new stories to discover in the future.',null,'coming_soon',false,true,2)
 on conflict (id) do nothing;
