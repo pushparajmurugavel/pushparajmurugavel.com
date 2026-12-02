@@ -1440,6 +1440,37 @@ body.menu-is-open {
   background: var(--theme-blue);
 }
 
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, .78);
+  font-size: 12px;
+  transition: color 180ms ease;
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+  color: #d8bd8a;
+}
+
+.footer-social-link svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.footer-social-link .instagram-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.footer-social-handle {
+  color: #d8bd8a;
+}
+
 .footer-heading {
   margin: 4px 0 16px;
   color: #fff;

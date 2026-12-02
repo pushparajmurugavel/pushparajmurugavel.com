@@ -56,6 +56,22 @@ function SiteFooter() {
           </Link>
           <p className="footer-tagline">Writer. Traveller. Storyteller.</p>
           <div className="footer-rule" />
+          <a
+            className="footer-social-link"
+            href="https://www.instagram.com/pushparajmurugavel/"
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label="Follow Pushparaj Murugavel on Instagram"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.8" r=".8" className="instagram-dot" />
+            </svg>
+            <span>Instagram</span>
+            <span className="footer-social-handle">@pushparajmurugavel</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <div className="footer-navigation-group">
