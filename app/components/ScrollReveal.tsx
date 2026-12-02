@@ -6,10 +6,12 @@ export default function ScrollReveal({
   children,
   className = "",
   delay = 0,
+  id,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  id?: string;
 }) {
   const revealRef = useRef<HTMLDivElement>(null);
 
@@ -43,7 +45,7 @@ export default function ScrollReveal({
   }, [delay]);
 
   return (
-    <div ref={revealRef} className={`scroll-reveal ${className}`}>
+    <div id={id} ref={revealRef} className={`scroll-reveal ${className}`}>
       {children}
     </div>
   );

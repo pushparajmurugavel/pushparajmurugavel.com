@@ -1,10 +1,18 @@
 import Image from "next/image";
 import ScrollReveal from "./components/ScrollReveal";
 import AddToCartButton from "./components/AddToCartButton";
+import BuyNowButton from "./components/BuyNowButton";
+import StoryPreviewButton from "./components/StoryPreviewButton";
 import { getCatalog } from "../lib/catalog";
 
 export default async function Home() {
   const books = await getCatalog();
+  const featuredBook = books.find((book) => book.featured && book.status === "available" && book.price != null) ?? {
+    id: "the-miles-between-us",
+    title: "Where the Miles Melt Away",
+    price: 299,
+    cover_image_url: "/images/book-covers/where-the-miles-melt-away-front.png",
+  };
   return (
     <main className="bookmax-page">
       <section
@@ -37,14 +45,15 @@ export default async function Home() {
           </div>
         </ScrollReveal>
         <div className="hero-book-art" aria-hidden="true">
-          <div className="hero-book-cover">
-            <div className="hero-book-cover-frame">
-              <p>A Novel</p>
-              <h2>THE<br />MILES<br />BETWEEN<br />US</h2>
-              <span>A Journey of Love,<br />Distance and Destiny</span>
-              <small>Pushparaj Murugavel</small>
-            </div>
-          </div>
+          <Image
+            src={featuredBook.cover_image_url || "/images/book-covers/where-the-miles-melt-away-front.png"}
+            alt="Where the Miles Melt Away book cover"
+            fill
+            priority
+            sizes="(max-width: 767px) 62vw, 22vw"
+            className="hero-book-cover-image"
+            unoptimized
+          />
         </div>
         <span className="hero-side-note" aria-hidden="true">Featured Book</span>
         <a className="hero-scroll-cue" href="#about" aria-label="Scroll to About the Author">
@@ -125,7 +134,7 @@ export default async function Home() {
         <div className="theme-container featured-book-layout">
           <ScrollReveal className="featured-book-copy">
             <p className="eyebrow">Featured Book</p>
-            <h2>Where the Miles Melt Away</h2>
+            <h2>{featuredBook.title}</h2>
             <p className="featured-book-subtitle">A journey of love, distance and destiny.</p>
             <div className="theme-rule" />
             <p className="body-copy body-copy-muted">
@@ -138,24 +147,22 @@ export default async function Home() {
               life takes us far apart.
             </p>
             <div className="hero-actions">
-              <a href="#contact" className="theme-button theme-button-blue">
-                Order Now <span aria-hidden="true">→</span>
-              </a>
-              <a href="#contact" className="theme-button theme-button-outline">
-                Read a Sample
-              </a>
+              <BuyNowButton id={featuredBook.id} title={featuredBook.title} price={featuredBook.price ?? 299} image={featuredBook.cover_image_url || undefined} />
+              <StoryPreviewButton />
             </div>
           </ScrollReveal>
           <ScrollReveal className="featured-book-art" delay={120}>
             <div className="featured-book-shadow featured-book-shadow-one" aria-hidden="true" />
             <div className="featured-book-shadow featured-book-shadow-two" aria-hidden="true" />
             <div className="featured-book-cover">
-              <div className="featured-book-frame">
-                <p className="book-cover-kicker">The</p>
-                <h3>MILES<br />BETWEEN<br />US</h3>
-                <p className="featured-cover-caption">A Journey of Love,<br />Distance and Destiny</p>
-                <p className="featured-cover-signature">Pushparaj Murugavel</p>
-              </div>
+              <Image
+                src={featuredBook.cover_image_url || "/images/book-covers/where-the-miles-melt-away-front.png"}
+                alt="Where the Miles Melt Away book cover"
+                fill
+                sizes="(max-width: 767px) 72vw, 310px"
+                className="featured-book-cover-image"
+                unoptimized
+              />
             </div>
           </ScrollReveal>
         </div>

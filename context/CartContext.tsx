@@ -19,6 +19,7 @@ export type CartItem = {
 type CartContextType = {
   cartItems: CartItem[];
   addToCart: (item: Omit<CartItem, "quantity">) => void;
+  buyNow: (item: Omit<CartItem, "quantity">) => void;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -72,6 +73,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  function buyNow(item: Omit<CartItem, "quantity">) {
+    const existingItem = cartItems.find((cartItem) => cartItem.id === item.id);
+    const nextItems = existingItem
+      ? cartItems.map((cartItem) => cartItem.id === item.id
+          ? { ...cartItem, ...item, quantity: 1 }
+          : cartItem)
+      : [...cartItems, { ...item, quantity: 1 }];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextItems));
+    setCartItems(nextItems);
+  }
+
   function removeFromCart(id: string) {
     setCartItems((currentItems) =>
       currentItems.filter((item) => item.id !== id)
@@ -110,6 +122,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       value={{
         cartItems,
         addToCart,
+        buyNow,
         removeFromCart,
         updateQuantity,
         clearCart,

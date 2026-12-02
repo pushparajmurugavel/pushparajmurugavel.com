@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import Script from "next/script";
 import { useState } from "react";
 import { useCart } from "../../context/CartContext";
@@ -149,7 +150,7 @@ export default function CheckoutPage() {
         },
 
         theme: {
-          color: "#c8a96b",
+          color: "#0b51bb",
         },
 
         // 3. Verify payment after Razorpay Checkout succeeds.
@@ -205,6 +206,8 @@ export default function CheckoutPage() {
 let verifyData: {
   success?: boolean;
   message?: string;
+  paymentId?: string;
+  orderId?: string;
 };
 
 try {
@@ -224,10 +227,10 @@ try {
               !verifyResponse.ok ||
               verifyData.success !== true
             ) {
-              throw new Error(
-                verifyData.message ||
-                  "Payment verification failed."
-              );
+              const paymentReference = verifyData.paymentId
+                ? ` Payment reference: ${verifyData.paymentId}.`
+                : "";
+              throw new Error(`${verifyData.message || "Payment verification failed."}${paymentReference}`);
             }
 
             // 4. Redirect only after verification succeeds.
@@ -248,7 +251,7 @@ try {
 
             window.location.href = successUrl.toString();
           } catch (error) {
-            console.error(
+            console.warn(
               "Payment verification error:",
               error
             );
@@ -278,7 +281,7 @@ try {
 
       razorpay.open();
     } catch (error) {
-      console.error("Checkout error:", error);
+      console.warn("Checkout error:", error);
 
       setMessage(
         error instanceof Error
@@ -297,10 +300,10 @@ try {
         strategy="afterInteractive"
       />
 
-      <main className="min-h-screen bg-[#171614] text-[#f4efe6]">
-        <section className="border-b border-white/10 px-6 py-16 md:py-20">
+      <main className="checkout-page min-h-screen text-[#f4efe6]">
+        <section data-theme-reveal className="checkout-hero border-b border-white/10 px-6 py-16 md:py-20">
           <div className="mx-auto max-w-7xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
+            <p className="checkout-accent text-xs font-semibold uppercase tracking-[0.4em] text-[#c8a96b]">
               Almost Yours
             </p>
 
@@ -315,21 +318,21 @@ try {
           </div>
         </section>
 
-        <section className="px-6 py-14 md:py-20">
+        <section data-theme-reveal className="checkout-content px-6 py-14 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.5fr_1fr]">
             <form
               onSubmit={handlePayment}
               className="space-y-10"
             >
               {cartItems.length === 0 && (
-                <div className="border border-[#c8a96b]/30 bg-[#1d1b19] p-6">
+                <div className="checkout-panel border border-[#c8a96b]/30 bg-[#1d1b19] p-6">
                   <h2 className="font-serif text-2xl">
                     Your cart is empty
                   </h2>
 
                   <Link
                     href="/books"
-                    className="mt-5 inline-flex rounded-full bg-[#c8a96b] px-6 py-3 text-sm font-semibold text-[#171614]"
+                    className="checkout-action mt-5 inline-flex rounded-full bg-[#c8a96b] px-6 py-3 text-sm font-semibold text-[#171614]"
                   >
                     Explore Books →
                   </Link>
@@ -337,8 +340,8 @@ try {
               )}
 
               {/* Contact Information */}
-              <div className="border border-white/10 bg-[#1d1b19] p-6 md:p-9">
-                <p className="text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
+              <div className="checkout-panel border border-white/10 bg-[#1d1b19] p-6 md:p-9">
+                <p className="checkout-accent text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
                   Step 01
                 </p>
 
@@ -370,8 +373,8 @@ try {
               </div>
 
               {/* Shipping Address */}
-              <div className="border border-white/10 bg-[#1d1b19] p-6 md:p-9">
-                <p className="text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
+              <div className="checkout-panel border border-white/10 bg-[#1d1b19] p-6 md:p-9">
+                <p className="checkout-accent text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
                   Step 02
                 </p>
 
@@ -394,7 +397,7 @@ try {
                       rows={3}
                       autoComplete="street-address"
                       required
-                      className="w-full border border-white/10 bg-[#171614] px-4 py-3.5 text-sm outline-none focus:border-[#c8a96b]"
+                      className="checkout-input w-full border border-white/10 bg-[#171614] px-4 py-3.5 text-sm outline-none focus:border-[#c8a96b]"
                     />
                   </div>
 
@@ -431,8 +434,8 @@ try {
               </div>
 
               {/* Payment Method */}
-              <div className="border border-white/10 bg-[#1d1b19] p-6 md:p-9">
-                <p className="text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
+              <div className="checkout-panel border border-white/10 bg-[#1d1b19] p-6 md:p-9">
+                <p className="checkout-accent text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
                   Step 03
                 </p>
 
@@ -440,7 +443,7 @@ try {
                   Payment Method
                 </h2>
 
-                <div className="mt-7 border border-[#c8a96b]/40 bg-[#c8a96b]/5 p-5">
+                <div className="checkout-payment-box mt-7 border border-[#c8a96b]/40 bg-[#c8a96b]/5 p-5">
                   <h3 className="font-medium">
                     Secure Online Payment
                   </h3>
@@ -456,7 +459,7 @@ try {
                 <p
                   role="status"
                   aria-live="polite"
-                  className="border border-[#c8a96b]/30 p-4 text-sm leading-6 text-[#d8bd8a]"
+                  className="checkout-message border border-[#c8a96b]/30 p-4 text-sm leading-6 text-[#d8bd8a]"
                 >
                   {message}
                 </p>
@@ -467,7 +470,7 @@ try {
                 disabled={
                   loading || cartItems.length === 0
                 }
-                className="w-full rounded-full bg-[#c8a96b] px-6 py-4 text-sm font-semibold text-[#171614] transition-colors hover:bg-[#d8bd8a] disabled:cursor-not-allowed disabled:opacity-50"
+                className="checkout-pay-button w-full rounded-full bg-[#c8a96b] px-6 py-4 text-sm font-semibold text-[#171614] transition-colors hover:bg-[#d8bd8a] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
                   ? "Please wait..."
@@ -476,8 +479,8 @@ try {
             </form>
 
             {/* Order Summary */}
-            <aside className="h-fit border border-white/10 bg-[#1d1b19] p-6 md:p-9 lg:sticky lg:top-24">
-              <p className="text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
+            <aside className="checkout-panel checkout-summary h-fit border border-white/10 bg-[#1d1b19] p-6 md:p-9 lg:sticky lg:top-24">
+              <p className="checkout-accent text-xs uppercase tracking-[0.3em] text-[#c8a96b]">
                 Your Selection
               </p>
 
@@ -488,19 +491,22 @@ try {
               {cartItems.map((item) => (
                 <div
                   key={item.id}
-                  className="mt-6 flex justify-between gap-4 border-b border-white/10 pb-5"
+                  className="checkout-line-item mt-6 flex justify-between gap-4 border-b border-white/10 pb-5"
                 >
-                  <div>
-                    <h3 className="font-medium">
-                      {item.title}
-                    </h3>
+                  <div className="flex min-w-0 gap-4">
+                    {item.image && <Image src={item.image} alt={`Cover of ${item.title}`} width={58} height={82} unoptimized className="checkout-item-cover" />}
+                    <div>
+                      <h3 className="font-medium">
+                        {item.title}
+                      </h3>
 
-                    <p className="mt-2 text-sm text-[#aaa39a]">
-                      Quantity: {item.quantity}
-                    </p>
+                      <p className="mt-2 text-sm text-[#aaa39a]">
+                        Quantity: {item.quantity}
+                      </p>
+                    </div>
                   </div>
 
-                  <span className="text-sm text-[#d8bd8a]">
+                  <span className="checkout-price text-sm text-[#d8bd8a]">
                     {formatPrice(
                       item.price * item.quantity
                     )}
@@ -521,7 +527,7 @@ try {
                   Subtotal
                 </span>
 
-                <span className="font-serif text-2xl text-[#d8bd8a]">
+                <span className="checkout-price font-serif text-2xl text-[#d8bd8a]">
                   {formatPrice(subtotal)}
                 </span>
               </div>
@@ -585,7 +591,7 @@ function Field({
         pattern={pattern}
         maxLength={maxLength}
         required
-        className="w-full border border-white/10 bg-[#171614] px-4 py-3.5 text-sm outline-none focus:border-[#c8a96b]"
+        className="checkout-input w-full border border-white/10 bg-[#171614] px-4 py-3.5 text-sm outline-none focus:border-[#c8a96b]"
       />
     </div>
   );

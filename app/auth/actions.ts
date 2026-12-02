@@ -2,15 +2,21 @@
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createSupabaseServerClient } from "../../lib/supabaseServer";
-import { getProfile } from "../../lib/auth";
 
 export async function signIn(formData: FormData) {
   const email = String(formData.get("email") || "").trim();
   const password = String(formData.get("password") || "");
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
-  const profile = await getProfile();
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", data.user.id)
+    .maybeSingle();
+  if (profileError || !profile) {
+    redirect(`/login?error=${encodeURIComponent("Your account profile is missing. Run the Supabase schema setup, then try again.")}`);
+  }
   redirect(profile?.role === "admin" ? "/admin" : "/dashboard");
 }
 

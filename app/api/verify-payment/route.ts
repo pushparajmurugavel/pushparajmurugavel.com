@@ -152,6 +152,8 @@ export async function POST(request: Request) {
         {
           success: false,
           message: "Could not check existing order.",
+          paymentId: razorpay_payment_id,
+          orderId: razorpay_order_id,
         },
         { status: 500 }
       );
@@ -174,7 +176,7 @@ export async function POST(request: Request) {
         .update({
           razorpay_payment_id,
           payment_status: "paid",
-          status: "confirmed",
+          status: "pending",
         })
         .eq("razorpay_order_id", razorpay_order_id);
 
@@ -185,6 +187,8 @@ export async function POST(request: Request) {
           {
             success: false,
             message: "Payment verified, but existing order update failed.",
+          paymentId: razorpay_payment_id,
+          orderId: razorpay_order_id,
           },
           { status: 500 }
         );
@@ -212,7 +216,7 @@ export async function POST(request: Request) {
           customer_email: customer.email.trim(),
           customer_phone: customer.phone.trim(),
 
-          customer_address: customer.address.trim(),
+          shipping_address: customer.address.trim(),
           shipping_city: customer.city.trim(),
           shipping_state: customer.state.trim(),
           shipping_pincode: customer.pincode.trim(),
@@ -224,7 +228,7 @@ export async function POST(request: Request) {
           shipping_cost: shippingCost,
           total,
 
-          status: "confirmed",
+          status: "pending",
           payment_status: "paid",
 
           razorpay_order_id,
@@ -234,13 +238,20 @@ export async function POST(request: Request) {
         .single();
 
     if (insertError) {
-      console.error("Order insert failed:", insertError);
+      console.error("Order insert failed:", {
+        code: insertError.code,
+        message: insertError.message,
+        details: insertError.details,
+        hint: insertError.hint,
+      });
 
       return NextResponse.json(
         {
           success: false,
           message:
-            "Payment was received, but order saving failed. Please contact support with your payment ID.",
+            "Payment was received, but we could not save the order. Do not pay again; contact support with the payment reference below.",
+          paymentId: razorpay_payment_id,
+          orderId: razorpay_order_id,
         },
         { status: 500 }
       );

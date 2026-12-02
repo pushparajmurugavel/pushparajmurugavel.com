@@ -1156,14 +1156,16 @@ body.menu-is-open {
 }
 
 .featured-book-cover {
+  position: relative;
   z-index: 2;
   display: flex;
   width: min(310px, 72vw);
-  aspect-ratio: 310 / 480;
+  aspect-ratio: 1051 / 1498;
   align-items: center;
   justify-content: center;
-  padding: 25px;
-  background: radial-gradient(ellipse at 80% 5%, rgba(11,81,187,.42), transparent 44%), linear-gradient(155deg, #292a2d, #08090b 68%);
+  overflow: hidden;
+  padding: 0;
+  background: #081b28;
   box-shadow: 24px 28px 55px rgba(0,0,0,.55);
   transform: rotateY(-10deg) rotateZ(-2deg);
   transition: transform 550ms cubic-bezier(.25,.8,.25,1);
@@ -1211,7 +1213,7 @@ body.menu-is-open {
 .featured-book-shadow {
   position: absolute;
   width: min(310px, 72vw);
-  aspect-ratio: 310 / 480;
+  aspect-ratio: 1051 / 1498;
   border: 1px solid rgba(126,175,255,.35);
   transition: transform 550ms cubic-bezier(.25,.8,.25,1);
 }
@@ -1783,6 +1785,136 @@ body.menu-is-open {
   }
 }
 
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recovery-page {
+  max-width: 1050px;
+  min-height: calc(100vh - 170px);
+  margin-inline: auto;
+  padding-block: 48px 96px;
+}
+
+.recovery-back {
+  display: inline-block;
+  margin-bottom: 36px;
+  color: #9abfff;
+  font-size: 14px;
+}
+
+.recovery-page h1 {
+  margin: 8px 0 12px;
+  color: #f4efe6;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.05;
+}
+
+.recovery-intro {
+  max-width: 620px;
+  color: #b8c4d3;
+  line-height: 1.7;
+}
+
+.recovery-panel {
+  max-width: 680px;
+  margin-top: 34px;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid rgba(115, 161, 225, .32);
+  background: linear-gradient(145deg, #151e2b, #0d121a 72%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .3);
+}
+
+.recovery-form {
+  display: grid;
+  gap: 20px;
+}
+
+.recovery-form label {
+  display: grid;
+  gap: 8px;
+  color: #d8e2f0;
+  font-size: 14px;
+}
+
+.recovery-form input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #34465d;
+  border-radius: 2px;
+  background: #090e15;
+  padding: 12px 14px;
+  color: #f4efe6;
+  outline: none;
+}
+
+.recovery-form input:focus {
+  border-color: #4a91ff;
+  box-shadow: 0 0 0 3px rgba(44, 118, 228, .16);
+}
+
+.recovery-note {
+  margin: 0;
+  color: #9eacbf;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.recovery-submit {
+  min-height: 48px;
+  border: 1px solid #2876e8;
+  background: #1254bc;
+  padding: 12px 18px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.recovery-submit:hover:not(:disabled) {
+  background: #1c68dc;
+}
+
+.recovery-submit:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.recovery-success,
+.recovery-error {
+  margin: 0;
+  border: 1px solid;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
+.recovery-success {
+  border-color: #2d8057;
+  background: rgba(24, 110, 68, .16);
+  color: #9ae6bd;
+}
+
+.recovery-error {
+  border-color: #994e4e;
+  background: rgba(140, 40, 40, .14);
+  color: #ffc3c3;
+}
+
+@media (max-width: 640px) {
+  .admin-actions {
+    flex-wrap: wrap;
+  }
+
+  .recovery-page {
+    padding-top: 28px;
+  }
+}
+
 /* Full-viewport editorial hero with the brand lockup overlaid in the header. */
 .site-header-home {
   position: absolute;
@@ -1905,9 +2037,10 @@ body.menu-is-open {
   top: 57%;
   left: 50%;
   width: clamp(245px, 22vw, 350px);
-  aspect-ratio: 310 / 480;
-  padding: 18px;
-  background: linear-gradient(145deg, #292421, #070707 68%);
+  aspect-ratio: 1051 / 1498;
+  padding: 0;
+  overflow: hidden;
+  background: #081b28;
   box-shadow: 24px 34px 62px rgba(0,0,0,.56);
   transform: translate(-50%, -50%) rotate(7deg);
   transition: transform 600ms cubic-bezier(.25,.8,.25,1), box-shadow 600ms ease;
@@ -1916,6 +2049,12 @@ body.menu-is-open {
 .hero-book-art:hover {
   box-shadow: 36px 44px 78px rgba(0,0,0,.65);
   transform: translate(-50%, -52%) rotate(2deg);
+}
+
+.hero-book-cover-image,
+.featured-book-cover-image {
+  object-fit: cover;
+  object-position: center;
 }
 
 .hero-book-cover {
@@ -2361,6 +2500,158 @@ body.menu-is-open {
 
 .site-header-inner {
   min-height: 115px;
+}
+
+/* Checkout uses the same blue-led visual system as the storefront. */
+main.checkout-page {
+  background: radial-gradient(ellipse at 82% 8%, rgba(11, 81, 187, .24), transparent 38%), #0d1117;
+  color: #f4f6fa;
+}
+.checkout-page .checkout-hero {
+  border-color: rgba(91, 155, 232, .22);
+  background: linear-gradient(110deg, rgba(5, 19, 42, .96), rgba(11, 55, 111, .5), rgba(9, 14, 23, .96));
+}
+.checkout-page .checkout-hero h1 {
+  color: #f7f8fb;
+  letter-spacing: -.035em;
+}
+.checkout-page .checkout-hero > div > p:last-child {
+  color: #b4c0d2;
+}
+.checkout-page .checkout-accent {
+  color: #70aaff;
+}
+.checkout-page .checkout-panel {
+  border-color: rgba(90, 148, 220, .28);
+  border-radius: 4px;
+  background: linear-gradient(145deg, rgba(17, 25, 37, .98), rgba(12, 17, 25, .98));
+  box-shadow: 0 24px 65px rgba(0, 0, 0, .22);
+}
+.checkout-page .checkout-panel p,
+.checkout-page .checkout-panel label {
+  color: #b8c4d5;
+}
+.checkout-page .checkout-panel .checkout-accent {
+  color: #70aaff;
+}
+.checkout-page .checkout-panel h2 {
+  color: #f4f6fa;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.12;
+}
+.checkout-page .checkout-line-item {
+  align-items: flex-start;
+  border-color: rgba(133, 164, 204, .2);
+}
+.checkout-page .checkout-item-cover {
+  flex: 0 0 auto;
+  border: 1px solid rgba(112, 170, 255, .32);
+  background: #0a1018;
+  object-fit: cover;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .3);
+}
+.checkout-page .checkout-input {
+  min-height: 52px;
+  border-radius: 3px;
+  border-color: rgba(133, 164, 204, .26);
+  background: #0a1018;
+  color: #f6f8fb;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.checkout-page .checkout-input:focus {
+  border-color: #287be0;
+  box-shadow: 0 0 0 3px rgba(40, 123, 224, .16);
+}
+.checkout-page .checkout-input::placeholder {
+  color: #8290a3;
+}
+.checkout-page .checkout-payment-box {
+  border-radius: 3px;
+  border-color: rgba(57, 133, 231, .38);
+  background: rgba(18, 72, 139, .12);
+}
+.checkout-page .checkout-action,
+.checkout-page .checkout-pay-button {
+  border: 1px solid #287be0;
+  border-radius: 3px;
+  background: #0b51bb;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(11, 81, 187, .2);
+}
+.checkout-page .checkout-action:hover,
+.checkout-page .checkout-pay-button:hover:not(:disabled) {
+  border-color: #70aaff;
+  background: #1767d0;
+}
+.checkout-page .checkout-pay-button:focus-visible,
+.checkout-page .checkout-action:focus-visible {
+  outline: 2px solid #9bc5ff;
+  outline-offset: 3px;
+}
+.checkout-page .checkout-pay-button:disabled {
+  box-shadow: none;
+}
+.checkout-page .checkout-price {
+  color: #8dbbff;
+}
+.checkout-page .checkout-message {
+  border-color: rgba(60, 132, 223, .4);
+  background: rgba(16, 59, 110, .16);
+  color: #a9ceff;
+}
+.checkout-page .checkout-summary a {
+  color: #86b8ff;
+}
+.checkout-page .checkout-summary a:hover {
+  color: #fff;
+}
+
+.story-preview-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 8, 16, .78);
+  backdrop-filter: blur(8px);
+}
+.story-preview-dialog {
+  position: relative;
+  width: min(100%, 660px);
+  max-height: min(82vh, 760px);
+  overflow: auto;
+  border: 1px solid rgba(91, 155, 232, .42);
+  background: linear-gradient(145deg, #121b28, #0b1018);
+  padding: clamp(28px, 6vw, 56px);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .5);
+}
+.story-preview-dialog h2 {
+  margin: 14px 40px 22px 0;
+  color: #f5f7fa;
+  font: 500 clamp(32px, 6vw, 48px)/1.08 Georgia, serif;
+}
+.story-preview-dialog > p:not(.eyebrow) {
+  color: #c3ccda;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.story-preview-dialog .eyebrow {
+  color: #70aaff;
+}
+.story-preview-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(134, 184, 255, .38);
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
 }
 
 .account-page, .admin-page {

@@ -66,6 +66,16 @@ create policy "public read published books" on public.books for select using (pu
 drop policy if exists "admin manage books" on public.books;
 create policy "admin manage books" on public.books for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
+-- RLS policies do not grant SQL table privileges; both are required.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.profiles to authenticated, service_role;
+grant select on public.book_categories to anon, authenticated, service_role;
+grant insert, update, delete on public.book_categories to authenticated;
+grant all privileges on public.book_categories to service_role;
+grant select on public.books to anon, authenticated, service_role;
+grant insert, update, delete on public.books to authenticated;
+grant all privileges on public.books to service_role;
+
 insert into public.book_categories(name,slug,description,sort_order) values
  ('Featured Book','featured-book','Featured stories',0),
  ('Coming Soon','coming-soon','Upcoming releases',1),
@@ -80,5 +90,6 @@ on conflict (id) do nothing;
 update public.books set category_id = (select id from public.book_categories where slug = 'featured-book') where id = 'the-miles-between-us';
 update public.books set category_id = (select id from public.book_categories where slug = 'coming-soon') where id = 'upcoming-book';
 update public.books set category_id = (select id from public.book_categories where slug = 'future-releases') where id = 'more-stories';
+update public.books set cover_image_url = '/images/book-covers/where-the-miles-melt-away-front.png' where id = 'the-miles-between-us';
 -- Bootstrap the explicitly requested first administrator account.
 update public.profiles set role = 'admin' where email = 'pushparajm2002@gmail.com';
