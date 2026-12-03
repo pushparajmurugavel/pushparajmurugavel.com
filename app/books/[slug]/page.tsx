@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import AddToCartButton from "../../components/AddToCartButton";
 import BookImageGallery from "../../components/BookImageGallery";
 import BuyNowButton from "../../components/BuyNowButton";
 import StickyBookBuyBar from "../../components/StickyBookBuyBar";
@@ -75,8 +74,7 @@ export default async function BookDetailPage({ params }: PageProps) {
             <li><span aria-hidden="true">✦</span> A story of connection and self-discovery</li>
           </ul>
           <div className="product-actions">
-            <BuyNowButton id={book.id} title={book.title} price={book.price} image={front || undefined} label="Buy Paperback" />
-            <AddToCartButton id={book.id} title={book.title} price={book.price} image={front || undefined} />
+            <BuyNowButton id={book.id} title={book.title} price={book.price} image={front || undefined} label="Buy Now" />
           </div>
           <p className="product-shipping-note">Enter your delivery details at checkout. Shipping information is confirmed before payment.</p>
           {isMilesBook && <div className="product-preview"><StoryPreviewButton /></div>}
@@ -103,7 +101,7 @@ export default async function BookDetailPage({ params }: PageProps) {
       <section className="product-bottom-cta">
         <p className="product-kicker"><span /> Pushparaj Murugavel</p>
         <h2>Bring this story home.</h2>
-        <BuyNowButton id={book.id} title={book.title} price={book.price} image={front || undefined} label="Buy Paperback" />
+        <BuyNowButton id={book.id} title={book.title} price={book.price} image={front || undefined} label="Buy Now" />
       </section>
 
       <StickyBookBuyBar id={book.id} title={book.title} price={book.price} image={front || undefined} />

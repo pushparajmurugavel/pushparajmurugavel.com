@@ -22,7 +22,7 @@ export default function BuyNowButton({
   return (
     <button
       type="button"
-      className="theme-button theme-button-blue"
+      className="theme-button theme-button-blue buy-now-cta"
       onClick={() => {
         buyNow({ id, title, price, image });
         router.push("/checkout");
