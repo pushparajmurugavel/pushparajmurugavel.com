@@ -5,9 +5,9 @@ import { cookies } from "next/headers";
 export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  // The project currently has only a server secret configured. Keep this client
-  // server-only; never import it into a Client Component.
-  const key = process.env.SUPABASE_SECRET_KEY;
+  // Auth sessions use the publishable project key; keep elevated access in
+  // supabaseAdmin.ts and never expose its secret key to a user session client.
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) throw new Error("Supabase auth is not configured.");
   return createServerClient(url, key, {
     cookies: {
