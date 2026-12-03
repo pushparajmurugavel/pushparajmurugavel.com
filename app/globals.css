@@ -2781,3 +2781,502 @@ main.checkout-page {
     height: 80px;
   }
 }
+
+/* Phone and tablet layouts. Keep this final block after the page-specific
+   styles so the same breakpoints win across the complete storefront. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .site-header-inner,
+  .sticky-header-clone .site-header-inner {
+    width: calc(100% - 48px);
+    min-height: 88px;
+    gap: 16px;
+  }
+
+  .site-header-home .site-header-inner {
+    min-height: 88px;
+  }
+
+  .site-wordmark {
+    width: 176px;
+    height: 88px;
+  }
+
+  .header-actions {
+    gap: 14px;
+  }
+
+  .bookmax-hero {
+    height: 100svh;
+    min-height: 700px;
+  }
+
+  .bookmax-hero h1 {
+    top: 17%;
+    padding-inline: 24px;
+    font-size: clamp(72px, 9vw, 112px);
+    line-height: .9;
+  }
+
+  .hero-book-art {
+    top: 52%;
+    width: clamp(220px, 27vw, 285px);
+  }
+
+  .hero-copy .eyebrow {
+    top: 46%;
+    left: 28px;
+    width: 150px;
+  }
+
+  .hero-description {
+    bottom: 92px;
+    left: 32px;
+    width: min(340px, 38vw);
+    font-size: 17px;
+  }
+
+  .bookmax-hero .hero-actions {
+    bottom: 26px;
+    left: 32px;
+    gap: 10px;
+  }
+
+  .theme-container {
+    width: calc(100% - 56px);
+  }
+
+  .footer-inner {
+    width: calc(100% - 56px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px;
+  }
+
+  .footer-copyright {
+    text-align: left;
+  }
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .site-header-inner,
+  .sticky-header-clone .site-header-inner {
+    width: calc(100% - 32px);
+    min-height: 72px;
+    gap: 10px;
+  }
+
+  .site-wordmark {
+    width: 148px;
+    height: 74px;
+  }
+
+  .header-actions {
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  .header-cart,
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .header-cart {
+    gap: 5px;
+  }
+
+  .header-cart svg {
+    width: 20px;
+    height: 22px;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    padding-inline: 8px;
+  }
+
+  .menu-overlay {
+    padding: 96px 24px 28px;
+  }
+
+  .menu-overlay-top {
+    top: 12px;
+    right: 16px;
+    left: 16px;
+  }
+
+  .overlay-navigation {
+    gap: 8px;
+  }
+
+  .theme-container,
+  .footer-inner {
+    width: calc(100% - 40px);
+  }
+
+  .theme-section {
+    padding-block: 58px;
+  }
+
+  .bookmax-page,
+  .theme-subpage {
+    overflow-x: clip;
+  }
+
+  .bookmax-hero {
+    height: max(100svh, 700px);
+    min-height: 700px;
+    background-position: 58% center;
+  }
+
+  .bookmax-hero h1 {
+    top: 15%;
+    padding-inline: 16px;
+    font-size: clamp(40px, 10vw, 58px);
+    line-height: .96;
+    letter-spacing: -.06em;
+  }
+
+  .hero-copy .eyebrow {
+    top: 29%;
+    left: 50%;
+    width: calc(100% - 40px);
+    font-size: 9px;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+
+  .hero-book-art {
+    top: 54%;
+    width: clamp(150px, 45vw, 190px);
+    padding: 0;
+  }
+
+  .hero-description {
+    right: 20px;
+    bottom: 76px;
+    left: 20px;
+    width: auto;
+    max-width: 360px;
+    margin-inline: auto;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .bookmax-hero .hero-actions {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    display: flex;
+    align-items: stretch;
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .bookmax-hero .hero-actions .theme-button {
+    min-width: 0;
+    min-height: 44px;
+    flex: 1 1 0;
+    padding: 8px 7px;
+    font-size: 9px;
+    letter-spacing: .07em;
+  }
+
+  .hero-side-note,
+  .hero-scroll-cue {
+    display: none;
+  }
+
+  .section-heading {
+    gap: 16px;
+  }
+
+  .section-heading h2,
+  .author-copy h2,
+  .featured-book-copy h2 {
+    font-size: clamp(36px, 9vw, 48px);
+    line-height: 1.08;
+  }
+
+  .books-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin-top: 34px;
+  }
+
+  .book-card,
+  .book-card:nth-child(odd),
+  .book-card:nth-child(even),
+  .book-card:nth-child(3) {
+    width: min(100%, 400px);
+    margin-inline: auto;
+  }
+
+  .book-cover {
+    overflow: hidden;
+  }
+
+  .book-cover::before,
+  .book-cover::after,
+  .book-card:hover .book-cover::before,
+  .book-card:hover .book-cover::after {
+    transform: none;
+  }
+
+  .book-card:hover article {
+    transform: none;
+  }
+
+  .book-card-details {
+    padding: 20px;
+  }
+
+  .book-card-details h3 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .book-card-bottom {
+    flex-wrap: wrap;
+  }
+
+  .featured-book-art {
+    min-height: 0;
+    padding-block: 12px;
+  }
+
+  .author-layout,
+  .featured-book-layout {
+    gap: 34px;
+  }
+
+  .author-visual {
+    width: min(100%, 420px);
+    padding-right: 16px;
+    padding-bottom: 16px;
+  }
+
+  .author-photo-label {
+    right: -4px;
+    bottom: 12px;
+  }
+
+  .topic-card-back {
+    padding: 30px 24px;
+  }
+
+  .contact-banner {
+    min-height: 400px;
+    padding: 58px 22px;
+  }
+
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 42px 28px;
+  }
+
+  .footer-copyright {
+    white-space: normal;
+  }
+
+  .theme-subpage > section:first-of-type {
+    min-height: 360px;
+    padding-block: 72px;
+  }
+
+  .theme-subpage > section:first-of-type h1 {
+    font-size: clamp(38px, 10vw, 58px);
+    line-height: 1.04;
+    overflow-wrap: anywhere;
+  }
+
+  .theme-subpage > section:first-of-type p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .checkout-page .checkout-content {
+    padding: 36px 20px 56px;
+  }
+
+  .checkout-page .checkout-hero {
+    padding: 52px 20px;
+  }
+
+  .checkout-page .checkout-hero h1 {
+    font-size: clamp(42px, 11vw, 58px);
+    line-height: 1.02;
+  }
+
+  .checkout-page .checkout-panel {
+    padding: 22px 18px;
+  }
+
+  .checkout-page .checkout-panel h2 {
+    font-size: 27px;
+  }
+
+  .checkout-page .checkout-input,
+  .checkout-page input,
+  .checkout-page textarea,
+  .checkout-page select,
+  .contact-page input,
+  .contact-page textarea,
+  .contact-page select {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .cart-page section {
+    padding-inline: 20px;
+  }
+
+  .cart-page article {
+    padding: 20px;
+  }
+
+  .cart-page aside {
+    padding: 22px 18px;
+  }
+
+  .recovery-page {
+    width: calc(100% - 32px);
+    padding: 28px 0 60px;
+  }
+
+  .recovery-page h1 {
+    font-size: clamp(34px, 9vw, 48px);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-page {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header-inner,
+  .sticky-header-clone .site-header-inner {
+    width: calc(100% - 24px);
+  }
+
+  .site-wordmark {
+    width: 132px;
+    height: 66px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .header-cart,
+  .menu-toggle {
+    min-width: 40px;
+    min-height: 44px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+  }
+
+  .theme-container,
+  .footer-inner {
+    width: calc(100% - 32px);
+  }
+
+  .bookmax-hero {
+    height: max(100svh, 680px);
+    min-height: 680px;
+  }
+
+  .bookmax-hero h1 {
+    top: 16%;
+    font-size: clamp(38px, 10.2vw, 48px);
+  }
+
+  .hero-copy .eyebrow {
+    top: 30%;
+  }
+
+  .hero-book-art {
+    top: 53%;
+    width: clamp(144px, 43vw, 176px);
+  }
+
+  .hero-description {
+    bottom: 78px;
+    right: 18px;
+    left: 18px;
+    font-size: 13px;
+  }
+
+  .bookmax-hero .hero-actions {
+    right: 12px;
+    left: 12px;
+    gap: 6px;
+  }
+
+  .bookmax-hero .hero-actions .theme-button {
+    padding-inline: 5px;
+    font-size: 8px;
+    letter-spacing: .04em;
+  }
+
+  .theme-subpage > section:first-of-type {
+    min-height: 330px;
+    padding: 60px 20px;
+  }
+
+  .checkout-page .checkout-content,
+  .checkout-page .checkout-hero {
+    padding-inline: 16px;
+  }
+
+  .checkout-page [class~="sm:grid-cols-2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkout-page .checkout-panel {
+    padding: 20px 16px;
+  }
+
+  .cart-page section {
+    padding-inline: 16px;
+  }
+
+  .cart-page .cart-summary-total {
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    gap: 12px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-wordmark {
+    width: 118px;
+    height: 59px;
+  }
+
+  .bookmax-hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .bookmax-hero .hero-actions .theme-button {
+    font-size: 7px;
+  }
+}

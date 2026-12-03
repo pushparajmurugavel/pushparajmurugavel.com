@@ -30,7 +30,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
+    <main className="min-h-screen bookmax-page theme-subpage contact-page bg-[#171614] text-[#f4efe6]">
       {/* HERO */}
       <section data-theme-reveal className="relative overflow-hidden border-b border-white/10 px-6 py-24 md:py-32">
         <div className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[#c8a96b]/10 blur-[120px]" />

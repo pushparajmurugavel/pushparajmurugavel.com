@@ -15,7 +15,7 @@ export default function CartPage() {
     `₹${price.toLocaleString("en-IN")}`;
 
   return (
-    <main className="min-h-screen bookmax-page theme-subpage bg-[#171614] text-[#f4efe6]">
+    <main className="min-h-screen bookmax-page theme-subpage cart-page bg-[#171614] text-[#f4efe6]">
       {/* HERO */}
       <section data-theme-reveal className="border-b border-white/10 px-6 py-20 md:py-28">
         <div className="mx-auto max-w-7xl">
@@ -161,7 +161,7 @@ export default function CartPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-4 py-6">
+            <div className="cart-summary-total flex items-center justify-between gap-4 py-6">
               <span className="font-semibold">Subtotal</span>
               <span className="text-xl font-semibold text-[#d8bd8a]">
                 {formatPrice(subtotal)}
