@@ -41,12 +41,14 @@ export default async function BookDetailPage({ params }: PageProps) {
   const isMilesBook = book.slug === "where-the-miles-melt-away";
   const front = book.cover_image_url;
   const images = [
-    ...(front ? [{ src: front, alt: `Front cover of ${book.title}` }] : []),
-    ...(isMilesBook ? [{ src: "/images/book-covers/where-the-miles-melt-away-back.png", alt: `Back cover of ${book.title}` }] : []),
     ...(isMilesBook ? [
-      { src: "/images/hero-travel.jpg", alt: "Travel inspiration behind the story" },
-      { src: "/images/pushparaj-author.jpg", alt: "Author Pushparaj Murugavel" },
+      { src: "/images/book-covers/where-the-miles-book-set.webp", alt: `${book.title} book set with bookmark and note` },
+      { src: "/images/book-covers/whats-inside-journey.webp", alt: `Themes inside ${book.title}` },
+      { src: "/images/book-covers/where-the-miles-melt-away-display.webp", alt: `${book.title} displayed against a mountain sunset` },
+      { src: "/images/book-covers/where-the-miles-melt-away-mockup.webp", alt: `${book.title} paperback mockup` },
+      { src: "/images/book-covers/journey-between-pages-and-mountains.webp", alt: `A reader holding ${book.title} outdoors` },
     ] : []),
+    ...(!isMilesBook && front ? [{ src: front, alt: `Front cover of ${book.title}` }] : []),
   ];
 
   return (

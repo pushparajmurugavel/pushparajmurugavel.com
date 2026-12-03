@@ -3,24 +3,29 @@ import Link from "next/link";
 
 const moments = [
   {
-    image: "/images/book-covers/where-the-miles-melt-away-front.png",
-    alt: "Where the Miles Melt Away front cover",
-    label: "A story to carry with you",
+    image: "/images/book-covers/where-the-miles-book-set.webp",
+    alt: "Where the Miles Melt Away book set with bookmark and note",
+    label: "A complete reading keepsake",
   },
   {
-    image: "/images/hero-travel.jpg",
-    alt: "A winding road through the hills",
-    label: "Every road leaves a story",
+    image: "/images/book-covers/whats-inside-journey.webp",
+    alt: "The themes inside Where the Miles Melt Away",
+    label: "A journey of love and discovery",
   },
   {
-    image: "/images/book-covers/where-the-miles-melt-away-back.png",
-    alt: "Where the Miles Melt Away back cover",
-    label: "A journey of love and friendship",
+    image: "/images/book-covers/where-the-miles-melt-away-display.webp",
+    alt: "Where the Miles Melt Away displayed against mountain scenery",
+    label: "A story for the open road",
   },
   {
-    image: "/images/pushparaj-author.jpg",
-    alt: "Author Pushparaj Murugavel",
-    label: "Words inspired by the journey",
+    image: "/images/book-covers/where-the-miles-melt-away-mockup.webp",
+    alt: "Where the Miles Melt Away paperback mockup",
+    label: "Bring the story home",
+  },
+  {
+    image: "/images/book-covers/journey-between-pages-and-mountains.webp",
+    alt: "A reader holding Where the Miles Melt Away outdoors",
+    label: "Between pages and mountains",
   },
 ];
 
