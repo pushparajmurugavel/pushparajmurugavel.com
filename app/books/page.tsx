@@ -120,7 +120,7 @@ export default async function BooksPage() {
                   </p>
 
                   <h3 className="mt-4 font-serif text-2xl">
-                    {book.title}
+                    {book.status === "available" ? <Link href={`/books/${book.slug}`}>{book.title}</Link> : book.title}
                   </h3>
 
                   <p className="mt-4 min-h-[84px] text-sm leading-7 text-[#aaa39a]">
@@ -147,12 +147,15 @@ export default async function BooksPage() {
                     </div>
 
                     {book.status === "available" && book.price != null ? (
+  <div className="product-card-actions">
+  <Link className="product-card-details-link" href={`/books/${book.slug}`}>View book</Link>
   <AddToCartButton
     id={book.id}
     title={book.title}
     price={book.price}
     image={book.cover_image_url || undefined}
   />
+  </div>
                     ) : (
   <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-[#aaa39a]">
     Coming Soon

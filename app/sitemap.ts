@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getCatalog } from "../lib/catalog";
 
 const siteUrl = "https://www.pushparajmurugavel.com";
 const publicPages = [
@@ -16,9 +17,13 @@ const publicPages = [
   "/refund-policy",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return publicPages.map((path) => ({
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const books = await getCatalog();
+  return [...publicPages.map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: new Date(),
-  }));
+  })), ...books.filter((book) => book.status === "available").map((book) => ({
+    url: `${siteUrl}/books/${book.slug}`,
+    lastModified: new Date(),
+  }))];
 }

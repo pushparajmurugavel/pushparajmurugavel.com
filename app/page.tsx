@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import ScrollReveal from "./components/ScrollReveal";
 import AddToCartButton from "./components/AddToCartButton";
 import BuyNowButton from "./components/BuyNowButton";
@@ -12,7 +13,7 @@ export default async function Home() {
   const featuredBook = books.find((book) => book.featured && book.status === "available" && book.price != null) ?? {
     id: "the-miles-between-us",
     title: "Where the Miles Melt Away",
-    price: 299,
+    price: 399,
     cover_image_url: "/images/book-covers/where-the-miles-melt-away-front.png",
   };
   const websiteSchema = {
@@ -137,7 +138,7 @@ export default async function Home() {
             {books.slice(0, 3).map((book, index) => <ScrollReveal key={book.id} className={`book-card${book.featured ? " book-card-featured" : ""}`} delay={index * 90}>
               <article>
                 {book.cover_image_url ? <div className="book-cover" style={{ backgroundImage: `url("${book.cover_image_url}")`, backgroundSize: "cover", backgroundPosition: "center" }} /> : <div className={`book-cover ${book.status === "available" ? "book-cover-main" : "book-cover-coming"}`}><div className="book-cover-frame"><p className="book-cover-kicker">{book.category}</p><h3>{book.title}</h3><p className="book-cover-author">Pushparaj Murugavel</p></div></div>}
-                <div className="book-card-details"><h3>{book.title}</h3><p>{book.description}</p><div className="book-card-bottom">{book.status === "available" && book.price != null ? <><span className="book-price">&#8377;{book.price.toLocaleString("en-IN")}</span><AddToCartButton id={book.id} title={book.title} price={book.price} image={book.cover_image_url || undefined} /></> : <span className="coming-label">Coming Soon</span>}</div></div>
+                <div className="book-card-details"><h3>{book.status === "available" ? <Link href={`/books/${book.slug}`}>{book.title}</Link> : book.title}</h3><p>{book.description}</p><div className="book-card-bottom">{book.status === "available" && book.price != null ? <><span className="book-price">&#8377;{book.price.toLocaleString("en-IN")}</span><AddToCartButton id={book.id} title={book.title} price={book.price} image={book.cover_image_url || undefined} /></> : <span className="coming-label">Coming Soon</span>}</div></div>
               </article>
             </ScrollReveal>)}
           </div>

@@ -8,21 +8,30 @@ import { useCart } from "../../context/CartContext";
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Books", href: "/books" },
+  { label: "About", href: "/about" },
   { label: "Writing", href: "/writing" },
   { label: "Travel", href: "/travel" },
   { label: "Media", href: "/media" },
   { label: "Contact", href: "/contact" },
-  { label: "Reader Login", href: "/login" },
+  { label: "Track Order", href: "/track-order" },
 ];
-const overlayNavigation = [...navigation, { label: "Track Order", href: "/track-order" }];
+const overlayNavigation = [...navigation, { label: "Reader Login", href: "/login" }];
 
 function BagIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
       <path d="M5 8h14l1 13H4L5 8Z" />
       <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+    </svg>
+  );
+}
+
+function ReaderIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8" r="3.2" />
+      <path d="M5.5 20c.7-3.5 3-5.3 6.5-5.3s5.8 1.8 6.5 5.3" />
     </svg>
   );
 }
@@ -112,6 +121,10 @@ export default function SiteHeader() {
 
   const headerActions = (
     <div className="header-actions">
+      <Link className="header-account-link" href="/login" aria-label="Reader login">
+        <ReaderIcon />
+        <span>Sign in</span>
+      </Link>
       <Link className="header-cart" href="/cart" aria-label={`View cart, ${cartCount} items`}>
         <BagIcon />
         <span>Cart</span>
@@ -126,6 +139,11 @@ export default function SiteHeader() {
 
   return (
     <>
+      <div className="site-announcement" role="note">
+        <span>Official author website</span>
+        <span className="site-announcement-dot" aria-hidden="true">•</span>
+        <span>Books, writing &amp; journeys by Pushparaj Murugavel</span>
+      </div>
       <header className={`site-header${isHome ? " site-header-home" : ""}`} id="site-header">
         <div className="site-header-inner">
           <BrandLogo />
@@ -150,6 +168,10 @@ export default function SiteHeader() {
             ))}
           </nav>
           <div className="header-actions">
+            <Link className="header-account-link" href="/login" aria-label="Reader login" tabIndex={stickyVisible ? 0 : -1}>
+              <ReaderIcon />
+              <span>Sign in</span>
+            </Link>
             <Link className="header-cart" href="/cart" aria-label={`View cart, ${cartCount} items`} tabIndex={stickyVisible ? 0 : -1}>
               <BagIcon />
               <span>Cart</span>
