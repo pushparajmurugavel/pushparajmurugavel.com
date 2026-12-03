@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import AddToCartButton from "../components/AddToCartButton";
 import { getCatalog } from "../../lib/catalog";
 
 export const dynamic = "force-dynamic";
@@ -147,15 +146,7 @@ export default async function BooksPage() {
                     </div>
 
                     {book.status === "available" && book.price != null ? (
-  <div className="product-card-actions">
-  <Link className="product-card-details-link" href={`/books/${book.slug}`}>View book</Link>
-  <AddToCartButton
-    id={book.id}
-    title={book.title}
-    price={book.price}
-    image={book.cover_image_url || undefined}
-  />
-  </div>
+  <Link className="book-card-buy-link" href={`/books/${book.slug}`}>Buy Now <span aria-hidden="true">→</span></Link>
                     ) : (
   <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-[#aaa39a]">
     Coming Soon
