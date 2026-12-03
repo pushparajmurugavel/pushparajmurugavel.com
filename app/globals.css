@@ -4413,3 +4413,169 @@ main.checkout-page {
     font-size: 12px;
   }
 }
+
+/* Editorial gallery and continuously moving author-story image rail. */
+.product-gallery-thumbnails {
+  gap: 14px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.product-gallery-thumbnails button {
+  width: clamp(70px, 9vw, 104px);
+  flex: 0 0 auto;
+  border-radius: 3px;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.product-gallery-thumbnails button:hover,
+.product-gallery-thumbnails button.is-active {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(10, 38, 78, .14);
+}
+
+.shared-moments {
+  overflow: hidden;
+  padding: 82px 0 78px;
+  background: #f7f8fa;
+  color: #111820;
+}
+
+.shared-moments-heading {
+  margin: 0 auto 38px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.shared-moments-heading .product-kicker {
+  justify-content: center;
+  color: #133c78;
+}
+
+.shared-moments-heading .product-kicker > span {
+  background: #d2ad58;
+}
+
+.shared-moments-heading h2 {
+  margin: 12px 0 8px;
+  color: #10151c;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.shared-moments-heading > p:last-child {
+  margin: 0;
+  color: #69717d;
+  font-size: 14px;
+}
+
+.shared-moments-viewport {
+  overflow: hidden;
+  padding: 4px 0 14px;
+}
+
+.shared-moments-track,
+.shared-moments-group {
+  display: flex;
+  width: max-content;
+}
+
+.shared-moments-track {
+  animation: shared-moments-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.shared-moments-viewport:hover .shared-moments-track,
+.shared-moments-viewport:focus-within .shared-moments-track {
+  animation-play-state: paused;
+}
+
+.shared-moments-group {
+  gap: 22px;
+  padding-right: 22px;
+}
+
+.shared-moments-card {
+  width: clamp(230px, 22vw, 330px);
+  overflow: hidden;
+  border: 1px solid #e4e8ee;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(20, 40, 68, .08);
+}
+
+.shared-moments-image {
+  position: relative;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  background: #e7ebf0;
+}
+
+.shared-moments-image img {
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.shared-moments-card:hover .shared-moments-image img {
+  transform: scale(1.035);
+}
+
+.shared-moments-card p {
+  margin: 0;
+  padding: 15px 17px 17px;
+  color: #26364d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+}
+
+.shared-moments-link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+  margin: 26px auto 0;
+  color: #124b9a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.shared-moments-link:hover {
+  color: #bd9849;
+}
+
+@keyframes shared-moments-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 767px) {
+  .shared-moments {
+    padding: 62px 0 60px;
+  }
+
+  .shared-moments-heading {
+    margin-bottom: 28px;
+  }
+
+  .shared-moments-group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .shared-moments-track {
+    animation-duration: 32s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shared-moments-track {
+    animation: none;
+  }
+}

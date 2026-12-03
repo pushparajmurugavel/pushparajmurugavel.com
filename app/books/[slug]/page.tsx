@@ -5,6 +5,7 @@ import AddToCartButton from "../../components/AddToCartButton";
 import BookImageGallery from "../../components/BookImageGallery";
 import BuyNowButton from "../../components/BuyNowButton";
 import StickyBookBuyBar from "../../components/StickyBookBuyBar";
+import SharedMoments from "../../components/SharedMoments";
 import StoryPreviewButton from "../../components/StoryPreviewButton";
 import { getCatalog } from "../../../lib/catalog";
 
@@ -43,6 +44,10 @@ export default async function BookDetailPage({ params }: PageProps) {
   const images = [
     ...(front ? [{ src: front, alt: `Front cover of ${book.title}` }] : []),
     ...(isMilesBook ? [{ src: "/images/book-covers/where-the-miles-melt-away-back.png", alt: `Back cover of ${book.title}` }] : []),
+    ...(isMilesBook ? [
+      { src: "/images/hero-travel.jpg", alt: "Travel inspiration behind the story" },
+      { src: "/images/pushparaj-author.jpg", alt: "Author Pushparaj Murugavel" },
+    ] : []),
   ];
 
   return (
@@ -92,6 +97,8 @@ export default async function BookDetailPage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      {isMilesBook && <SharedMoments />}
 
       <section className="product-bottom-cta">
         <p className="product-kicker"><span /> Pushparaj Murugavel</p>

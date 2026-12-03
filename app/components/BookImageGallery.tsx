@@ -26,7 +26,7 @@ export default function BookImageGallery({ images, title }: { images: BookImage[
               key={item.src}
               type="button"
               className={active === index ? "is-active" : ""}
-              aria-label={`View ${index === 0 ? "front" : "back"} cover`}
+              aria-label={`View image: ${item.alt}`}
               aria-pressed={active === index}
               onClick={() => setActive(index)}
             >
