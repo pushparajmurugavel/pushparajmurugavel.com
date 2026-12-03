@@ -14,8 +14,9 @@ const navigation = [
   { label: "Travel", href: "/travel" },
   { label: "Media", href: "/media" },
   { label: "Contact", href: "/contact" },
-  { label: "Account", href: "/login" },
+  { label: "Reader Login", href: "/login" },
 ];
+const overlayNavigation = [...navigation, { label: "Track Order", href: "/track-order" }];
 
 function BagIcon() {
   return (
@@ -81,8 +82,8 @@ export default function SiteHeader() {
     };
   }, [menuOpen]);
 
-  const menuLinks = (onClick?: () => void) =>
-    navigation.map((item, index) => (
+  const menuLinks = (onClick?: () => void, items = navigation) =>
+    items.map((item, index) => (
       <Link
         key={item.href}
         href={item.href}
@@ -169,7 +170,7 @@ export default function SiteHeader() {
             {menuButton(true)}
           </div>
           <nav className="overlay-navigation" aria-label="Full screen navigation">
-            {menuLinks(() => setMenuOpen(false))}
+            {menuLinks(() => setMenuOpen(false), overlayNavigation)}
           </nav>
           <p className="overlay-caption">Writer. Traveller. Storyteller.</p>
         </div>

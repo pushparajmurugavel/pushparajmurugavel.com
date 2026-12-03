@@ -8,7 +8,9 @@ function OrderSuccessContent() {
   const searchParams = useSearchParams();
 
   const orderId = searchParams.get("order_id");
+  const orderNumber = searchParams.get("order_number");
   const paymentId = searchParams.get("payment_id");
+  const amount = Number(searchParams.get("amount"));
 
   return (
     <main className="min-h-screen bg-[#11100e] px-5 py-20 text-white">
@@ -43,11 +45,18 @@ function OrderSuccessContent() {
 
           <div className="flex justify-between gap-4">
             <span className="text-gray-400">Amount</span>
-            <span className="text-[#d5b779]">₹299</span>
+            <span className="text-[#d5b779]">{Number.isFinite(amount) && amount > 0 ? `₹${amount.toLocaleString("en-IN")}` : "Payment verified"}</span>
           </div>
 
           <div className="flex justify-between gap-4">
-            <span className="text-gray-400">Order ID</span>
+            <span className="text-gray-400">Order number</span>
+            <span className="max-w-[65%] break-all text-right text-sm">
+              {orderNumber || "Use your Razorpay order ID below"}
+            </span>
+          </div>
+
+          <div className="flex justify-between gap-4">
+            <span className="text-gray-400">Razorpay Order ID</span>
             <span className="max-w-[65%] break-all text-right text-sm">
               {orderId || "Not available"}
             </span>
@@ -66,12 +75,14 @@ function OrderSuccessContent() {
           will be provided after your payment and order details are verified.
         </p>
 
-        <Link
-          href="/"
-          className="inline-block bg-[#c9a96e] px-8 py-4 font-medium text-black transition hover:bg-[#dfc58f]"
-        >
-          Back to Home
-        </Link>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href={`/track-order?order=${encodeURIComponent(orderNumber || orderId || "")}`} className="inline-block border border-white/30 px-8 py-4 font-medium text-white transition hover:border-white">
+            Track this order
+          </Link>
+          <Link href="/" className="inline-block bg-[#c9a96e] px-8 py-4 font-medium text-black transition hover:bg-[#dfc58f]">
+            Back to Home
+          </Link>
+        </div>
       </div>
     </main>
   );

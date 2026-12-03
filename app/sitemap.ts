@@ -9,6 +9,7 @@ const publicPages = [
   "/travel",
   "/media",
   "/contact",
+  "/track-order",
   "/privacy-policy",
   "/terms",
   "/shipping-policy",

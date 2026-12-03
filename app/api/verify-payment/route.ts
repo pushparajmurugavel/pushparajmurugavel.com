@@ -141,7 +141,7 @@ export async function POST(request: Request) {
     const { data: existingOrder, error: lookupError } =
       await supabaseAdmin
         .from("orders")
-        .select("order_number, payment_status")
+        .select("order_number, payment_status, total")
         .eq("razorpay_order_id", razorpay_order_id)
         .maybeSingle();
 
@@ -168,6 +168,7 @@ export async function POST(request: Request) {
           orderId: razorpay_order_id,
           paymentId: razorpay_payment_id,
           orderNumber: existingOrder.order_number,
+          total: Number(existingOrder.total),
         });
       }
 
@@ -200,6 +201,7 @@ export async function POST(request: Request) {
         orderId: razorpay_order_id,
         paymentId: razorpay_payment_id,
         orderNumber: existingOrder.order_number,
+        total: Number(existingOrder.total),
       });
     }
 
@@ -263,6 +265,7 @@ export async function POST(request: Request) {
       orderId: razorpay_order_id,
       paymentId: razorpay_payment_id,
       orderNumber: savedOrder.order_number,
+      total,
     });
   } catch (error) {
     console.error("Payment verification error:", error);

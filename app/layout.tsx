@@ -40,6 +40,8 @@ const navigation = [
 ];
 
 const policies = [
+  { label: "Track Your Order", href: "/track-order" },
+  { label: "Reader Login", href: "/login" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Shipping Policy", href: "/shipping-policy" },

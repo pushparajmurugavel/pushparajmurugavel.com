@@ -208,6 +208,8 @@ let verifyData: {
   message?: string;
   paymentId?: string;
   orderId?: string;
+  orderNumber?: string;
+  total?: number;
 };
 
 try {
@@ -243,6 +245,13 @@ try {
               "order_id",
               orderId
             );
+
+            if (verifyData.orderNumber) {
+              successUrl.searchParams.set("order_number", verifyData.orderNumber);
+            }
+            if (Number.isFinite(verifyData.total)) {
+              successUrl.searchParams.set("amount", String(verifyData.total));
+            }
 
             successUrl.searchParams.set(
               "payment_id",
