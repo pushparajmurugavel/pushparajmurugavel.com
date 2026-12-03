@@ -70,7 +70,7 @@ export default async function BookDetailPage({ params }: PageProps) {
             <li><span aria-hidden="true">✦</span> A story of connection and self-discovery</li>
           </ul>
           <div className="product-actions">
-            <BuyNowButton id={book.id} title={book.title} price={book.price} image={front || undefined} />
+            <BuyNowButton id={book.id} title={book.title} price={book.price} image={front || undefined} label="Buy Paperback" />
             <AddToCartButton id={book.id} title={book.title} price={book.price} image={front || undefined} />
           </div>
           <p className="product-shipping-note">Enter your delivery details at checkout. Shipping information is confirmed before payment.</p>
@@ -96,7 +96,7 @@ export default async function BookDetailPage({ params }: PageProps) {
       <section className="product-bottom-cta">
         <p className="product-kicker"><span /> Pushparaj Murugavel</p>
         <h2>Bring this story home.</h2>
-        <BuyNowButton id={book.id} title={book.title} price={book.price} image={front || undefined} />
+        <BuyNowButton id={book.id} title={book.title} price={book.price} image={front || undefined} label="Buy Paperback" />
       </section>
 
       <StickyBookBuyBar id={book.id} title={book.title} price={book.price} image={front || undefined} />

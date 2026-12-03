@@ -8,11 +8,13 @@ export default function BuyNowButton({
   title,
   price,
   image,
+  label = "Order Now",
 }: {
   id: string;
   title: string;
   price: number;
   image?: string;
+  label?: string;
 }) {
   const router = useRouter();
   const { buyNow } = useCart();
@@ -26,7 +28,7 @@ export default function BuyNowButton({
         router.push("/checkout");
       }}
     >
-      Order Now <span aria-hidden="true">→</span>
+      {label} <span aria-hidden="true">→</span>
     </button>
   );
 }

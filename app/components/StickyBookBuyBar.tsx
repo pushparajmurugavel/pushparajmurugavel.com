@@ -35,7 +35,7 @@ export default function StickyBookBuyBar({
           {image && <Image src={image} alt="" width={48} height={64} unoptimized />}
           <div><strong>{title}</strong><span>₹{price.toLocaleString("en-IN")}</span></div>
         </div>
-        <BuyNowButton id={id} title={title} price={price} image={image} />
+        <BuyNowButton id={id} title={title} price={price} image={image} label="Buy Paperback" />
       </div>
     </div>
   );

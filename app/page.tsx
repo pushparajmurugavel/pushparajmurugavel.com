@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "./components/ScrollReveal";
 import AddToCartButton from "./components/AddToCartButton";
-import BuyNowButton from "./components/BuyNowButton";
 import StoryPreviewButton from "./components/StoryPreviewButton";
 import { getCatalog } from "../lib/catalog";
 
@@ -161,7 +160,9 @@ export default async function Home() {
               life takes us far apart.
             </p>
             <div className="hero-actions">
-              <BuyNowButton id={featuredBook.id} title={featuredBook.title} price={featuredBook.price ?? 299} image={featuredBook.cover_image_url || undefined} />
+              <Link className="theme-button theme-button-blue" href={`/books/${"slug" in featuredBook ? featuredBook.slug : "where-the-miles-melt-away"}`}>
+                Buy Paperback <span aria-hidden="true">→</span>
+              </Link>
               <StoryPreviewButton />
             </div>
           </ScrollReveal>
