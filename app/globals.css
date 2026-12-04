@@ -2714,6 +2714,20 @@ main.checkout-page {
 .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 1240px; margin: auto; }
 .admin-panel { padding: clamp(20px, 3vw, 32px); }
 .admin-panel h2 { margin: 0 0 22px; font: 500 32px Georgia, serif; }
+.readers-panel { max-width: 1240px; margin: 0 auto; }
+.readers-table-heading { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 22px; }
+.readers-table-heading h2 { margin-bottom: 6px; }
+.readers-table-heading p { margin: 0; color: #aeb7c5; font-size: 13px; line-height: 1.6; }
+.readers-table-wrap { overflow-x: auto; }
+.readers-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.readers-table th, .readers-table td { padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,.09); vertical-align: middle; }
+.readers-table th { color: #9cbbdf; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.readers-table td { color: #e5eaf1; }
+.reader-role, .reader-status { display: inline-flex; align-items: center; border: 1px solid rgba(121,180,255,.3); padding: 4px 9px; color: #c9e0ff; font-size: 12px; text-transform: capitalize; }
+.reader-role-admin { border-color: rgba(219,184,102,.4); color: #e8cf8c; }
+.reader-status-confirmed { border-color: rgba(68,185,130,.35); color: #a8e5c4; }
+.reader-status-pending { border-color: rgba(219,184,102,.4); color: #e8cf8c; }
+.readers-pagination { display: flex; justify-content: space-between; margin-top: 22px; }
 .admin-form { display: grid; gap: 14px; }
 .admin-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .admin-field textarea { min-height: 95px; resize: vertical; }
@@ -2728,6 +2742,16 @@ main.checkout-page {
 .admin-notice { grid-column: 1/-1; }
 @media (max-width: 800px) { .admin-grid { grid-template-columns: 1fr; } .admin-heading { align-items: flex-start; } }
 @media (max-width: 520px) { .admin-heading { display: block; } .admin-heading form { margin-top: 16px; } .admin-record-list li { flex-wrap: wrap; } }
+@media (max-width: 760px) {
+  .readers-table-heading { display: block; }
+  .readers-table-heading > p { margin-top: 12px; }
+  .readers-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .readers-table, .readers-table tbody, .readers-table tr, .readers-table td { display: block; width: 100%; }
+  .readers-table tr { border: 1px solid rgba(255,255,255,.1); padding: 8px 14px; margin-bottom: 14px; }
+  .readers-table td { display: grid; grid-template-columns: minmax(105px, .7fr) minmax(0, 1.3fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.06); overflow-wrap: anywhere; }
+  .readers-table td:last-child { border-bottom: 0; }
+  .readers-table td::before { content: attr(data-label); color: #9cbbdf; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+}
 
 .sticky-header-clone .site-header-inner {
   min-height: 96px;
