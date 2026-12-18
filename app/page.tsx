@@ -29,19 +29,19 @@ export default async function Home() {
       />
       <section
         id="home"
-        className="bookmax-hero"
+        className="bookmax-hero literature-hero"
         style={{
           backgroundImage:
-            "linear-gradient(110deg, rgba(6,28,67,.94) 0%, rgba(11,81,187,.78) 50%, rgba(5,25,61,.94) 100%), url('/images/hero-travel.jpg')",
+            "linear-gradient(90deg, rgba(5,10,15,.86) 0%, rgba(5,10,15,.54) 47%, rgba(5,10,15,.26) 100%), linear-gradient(0deg, rgba(3,7,10,.6), transparent 52%), url('/images/hero-travel.jpg')",
         }}
       >
         <div className="hero-grain" aria-hidden="true" />
         <ScrollReveal className="hero-copy">
           <p className="eyebrow">Stories. Journeys. Emotions.</p>
           <h1>
-            Some journeys
+            Bringing stories
             <br />
-            <span>change you forever.</span>
+            <span>to life, one journey at a time.</span>
           </h1>
           <p className="hero-description">
             I write about love, life, friendship, distance, memories,
@@ -51,8 +51,8 @@ export default async function Home() {
             <a href="#books" className="theme-button theme-button-dark">
               Explore My Books <span aria-hidden="true">→</span>
             </a>
-            <a href="#travel" className="theme-button theme-button-outline">
-              Watch My Journey
+            <a href="/books" className="theme-button theme-button-outline">
+              Browse all books
             </a>
           </div>
         </ScrollReveal>
@@ -67,6 +67,14 @@ export default async function Home() {
             unoptimized
           />
         </div>
+        <aside className="literature-feature-card">
+          <p className="eyebrow">The featured story</p>
+          <h2>{featuredBook.title}</h2>
+          <p>A journey of love, distance and destiny.</p>
+          <Link href={`/books/${"slug" in featuredBook ? featuredBook.slug : "where-the-miles-melt-away"}`}>
+            Discover the book <span aria-hidden="true">↗</span>
+          </Link>
+        </aside>
         <span className="hero-side-note" aria-hidden="true">Featured Book</span>
         <a className="hero-scroll-cue" href="#about" aria-label="Scroll to About the Author">
           <span />
