@@ -32,7 +32,7 @@ export default async function Home() {
         className="bookmax-hero literature-hero"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(5,10,15,.86) 0%, rgba(5,10,15,.54) 47%, rgba(5,10,15,.26) 100%), linear-gradient(0deg, rgba(3,7,10,.6), transparent 52%), url('/images/hero-travel.jpg')",
+            "radial-gradient(ellipse at 62% 47%, rgba(29, 73, 101, .42) 0%, rgba(14, 34, 49, .18) 31%, transparent 57%), radial-gradient(ellipse at 94% 88%, rgba(166, 124, 57, .13), transparent 29%), linear-gradient(112deg, #080b0e 0%, #0b1117 54%, #080b0e 100%)",
         }}
       >
         <div className="hero-grain" aria-hidden="true" />
