@@ -36,16 +36,20 @@ export default async function Home() {
         }}
       >
         <div className="hero-grain" aria-hidden="true" />
+        <div className="literature-hero-orbit" aria-hidden="true" />
+        <div className="literature-hero-edition" aria-hidden="true">
+          <span>01</span>
+          <span>THE FEATURED NOVEL</span>
+        </div>
         <ScrollReveal className="hero-copy">
-          <p className="eyebrow">Stories. Journeys. Emotions.</p>
+          <p className="eyebrow">The world of Pushparaj Murugavel</p>
           <h1>
-            Bringing stories
+            Some journeys
             <br />
-            <span>to life, one journey at a time.</span>
+            <span>stay with you.</span>
           </h1>
           <p className="hero-description">
-            I write about love, life, friendship, distance, memories,
-            and the roads that lead us to ourselves.
+            Stories of love, friendship and the roads that lead us back to ourselves.
           </p>
           <div className="hero-actions">
             <a href="#books" className="theme-button theme-button-dark">
@@ -68,13 +72,18 @@ export default async function Home() {
           />
         </div>
         <aside className="literature-feature-card">
-          <p className="eyebrow">The featured story</p>
+          <p className="eyebrow">A story to carry with you</p>
           <h2>{featuredBook.title}</h2>
           <p>A journey of love, distance and destiny.</p>
           <Link href={`/books/${"slug" in featuredBook ? featuredBook.slug : "where-the-miles-melt-away"}`}>
             Discover the book <span aria-hidden="true">↗</span>
           </Link>
         </aside>
+        <div className="literature-hero-footer" aria-hidden="true">
+          <span>Stories worth carrying</span>
+          <i />
+          <span>Books · Writing · Journeys</span>
+        </div>
         <span className="hero-side-note" aria-hidden="true">Featured Book</span>
         <a className="hero-scroll-cue" href="#about" aria-label="Scroll to About the Author">
           <span />
