@@ -75,10 +75,19 @@ export default async function Home() {
           <p className="eyebrow">A story to carry with you</p>
           <h2>{featuredBook.title}</h2>
           <p>A journey of love, distance and destiny.</p>
+          <div className="literature-feature-tags" aria-label="Book themes">
+            <span>Love</span><span>Travel</span><span>Friendship</span>
+          </div>
           <Link href={`/books/${"slug" in featuredBook ? featuredBook.slug : "where-the-miles-melt-away"}`}>
             Discover the book <span aria-hidden="true">↗</span>
           </Link>
         </aside>
+        <nav className="literature-hero-discover" aria-label="Explore the website">
+          <span>Explore my world</span>
+          <Link href="/books">Books</Link>
+          <Link href="/travel">Travel stories</Link>
+          <Link href="/about">About the author</Link>
+        </nav>
         <div className="literature-hero-footer" aria-hidden="true">
           <span>Stories worth carrying</span>
           <i />
